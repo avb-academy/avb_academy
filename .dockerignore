@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!requirements.txt
+!docker/
+!docker/drawio-headless.sh

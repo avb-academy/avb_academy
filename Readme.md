@@ -20,26 +20,90 @@ AVB Academy is an online resource designed to help users understand the Milan-AV
 
 This website is not affiliated with Avnu or any other organizations involved in Milan-AVB standardization; it represents a personal project.
 
-## Install Instructions
+## Installation Instructions
 
-To set up the AVB Academy locally, follow these steps:
+### Docker build (recommended)
 
-1. Clone the repository:
-   ```bash
-   git clone --recurse-submodules https://github.com/avb-academy/avb_academy.git
-   cd avb-academy
-   ```
-2. Install Hugo: https://gohugo.io/installation/
-3. Install drawio-desktop: https://github.com/jgraph/drawio-desktop/releases/tag/v25.0.2
-4. Run the build script for images  
-    ```bash 
-    ./build.sh --images
-    ```
-5. Run the hugo server locally
-    ```bash
-    hugo server
-    ```
-6. Open your browser and go to http://localhost:1313 to view the site.
+Docker is the recommended way to produce a complete and reproducible build without installing Python, Hugo, or Draw.io directly on the host.
+
+#### Requirements
+
+- Git
+- Docker
+- A Linux AMD64-compatible Docker environment
+
+Clone the repository, including its submodules:
+
+```bash
+git clone --recurse-submodules https://github.com/avb-academy/avb_academy.git
+cd avb_academy
+```
+
+Build the Docker image:
+
+```bash
+docker build -t avb-academy-build .
+```
+
+Run the complete build from the repository root:
+
+```bash
+docker run --rm -v "$(pwd)":/site avb-academy-build
+```
+
+The container executes `build.sh` and writes the generated website to the `public/` directory in the mounted repository.
+
+Draw.io can emit D-Bus or GPU-related diagnostic messages in the headless container. These messages are expected and can be ignored when SVG generation and the build complete successfully.
+
+On Linux hosts, files created in the bind-mounted project directory are owned by the container's default `root` user.
+
+#### Component versions
+
+The default image uses:
+
+- Python 3.13.1
+- Hugo Extended 0.148.1
+- Draw.io 25.0.2
+
+These versions can be changed using Docker build arguments:
+
+```bash
+docker build \
+  --build-arg PYTHON_VERSION=3.13.1 \
+  --build-arg HUGO_VERSION=0.148.1 \
+  --build-arg DRAWIO_VERSION=25.0.2 \
+  -t avb-academy-build .
+```
+
+Version changes should be tested together before being adopted.
+
+### Local development
+
+A local development environment requires Python 3, the Python packages from `requirements.txt`, Hugo Extended, and Draw.io Desktop/CLI.
+
+Install the Python dependencies in a virtual environment:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+Ensure that the `drawio` executable is available on `PATH`, or set `DRAWIO_APP` to its executable path.
+
+Generate the translated SVG files:
+
+```bash
+./build.sh --images
+```
+
+Start the Hugo development server:
+
+```bash
+hugo server
+```
+
+Open http://localhost:1313 in a browser.
 
 ## Usage
 
