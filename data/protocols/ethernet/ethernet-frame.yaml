@@ -1,0 +1,64 @@
+
+protocol:
+  id: ethernet-frame
+  name: Ethernet Frame
+  ref: ieee8023
+
+frame:
+  layout:
+    rowWidthBits: 48
+
+  fields:
+    - id: destination-mac
+      name: Destination MAC
+      sizeBits: 48
+      value: "00:1D:C1:00:00:00"
+
+    - id: source-mac
+      name: Source MAC
+      sizeBits: 48
+      type: field
+      value: "00:1B:C5:0A:C0:00"
+
+    - id: q-tag
+      name: 802.1Q VLAN Tag
+      sizeBits: 32
+      subfields:
+        - id: tag-protocol-identifier
+          name: TPID
+          sizeBits: 16
+          type: subfield
+          value: "0x8100"
+
+        - id: priority-code-point
+          name: PCP
+          sizeBits: 3
+          type: subfield
+          value: "0x3"
+
+        - id: drop-eligible-indicator
+          name: DEI
+          sizeBits: 1
+          type: subfield
+          value: "0x0"
+
+        - id: virtual-lan-identifier
+          name: VID
+          sizeBits: 12
+          type: subfield
+          value: "0x2"
+          
+    - id: EtherType
+      sizeBits: 16
+      value: "0x22F0"
+
+    - id: Payload
+      size:
+        type: repeated
+        baseSizeBits: 328
+        elementSizeBits: 8
+        minCount: 1
+
+    - id: cyclic-redundancy-check
+      name: Frame Check Sequence (FCS)
+      sizeBits: 32
