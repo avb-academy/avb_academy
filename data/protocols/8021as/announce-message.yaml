@@ -1,0 +1,95 @@
+presentation:
+  colors:
+    field: "#39769a"
+    subfield: "#8a6caa"
+    reserved: "#a47b39"
+  display:
+    showOffsets: true
+    showFieldNames: true
+    showFieldSizes: true
+    showValues: true
+    showReferences: true
+protocol:
+  id: ieee-8021as-2011-gptp-announce-message
+  name: gPTP Announce Message
+  ref: ieee8021as
+  clause: "10.5.3"
+
+frame:
+  layout:
+    rowWidthBits: 64
+    compactHeader: true
+  fields:
+    - id: header
+      name: gPTP Common Header
+      sizeBits: 272
+      type: field
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2"
+    - id: reserved1
+      name: reserved
+      sizeBits: 80
+      type: reserved
+      value: "0"
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.1"
+    - id: currentUtcOffset
+      sizeBits: 16
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.1"
+    - id: reserved2
+      name: reserved
+      sizeBits: 8
+      type: reserved
+      value: "0"
+    - id: grandmasterPriority1
+      sizeBits: 8
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.2"
+    - id: grandmasterClockQuality
+      sizeBits: 32
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.3"
+    - id: grandmasterPriority2
+      sizeBits: 8
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.4"
+    - id: grandmasterIdentity
+      sizeBits: 64
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.5"
+    - id: stepsRemoved
+      sizeBits: 16
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.6"
+    - id: timeSource
+      sizeBits: 8
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.7"
+    - id: pathTraceTLV
+      name: path Trace TLV
+      size:
+        type: repeated
+        baseSizeBits: 32
+        elementSizeBits: 64
+        minCount: 1
+      subfields:
+        - id: tlvType
+          sizeBits: 16
+          value: "0x8"
+        - id: lengthField
+          sizeBits: 16
+        - id: pathSequence
+          sizeBits: 64
+      reference:
+        ref: ieee8021as
+        clause: "10.5.3.2.8"

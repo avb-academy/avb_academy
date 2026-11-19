@@ -1,0 +1,129 @@
+# IEEE 802.1AS-2011 — gPTP Common Header
+# Protocol data and presentation metadata are intentionally kept together,
+# but in separate sections. All offsets and sizes are expressed in bits.
+presentation:
+  colors:
+    field: "#39769a"
+    subfield: "#8a6caa"
+    reserved: "#a47b39"
+  display:
+    showOffsets: true
+    showFieldNames: true
+    showFieldSizes: true
+    showValues: true
+    showReferences: true
+
+protocol:
+  id: ieee-8021as-2011-gptp-common-header
+  name: gPTP Common Header
+  ref: ieee8021as
+  clause: "10.5.2"
+
+frame:
+  layout:
+    rowWidthBits: 64
+
+  fields:
+    - id: transportSpecific
+      sizeBits: 4
+      value: "0x1"
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.1"
+
+    - id: messageType
+      sizeBits: 4
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.2"
+
+    - id: reserved1
+      name: reserved
+      sizeBits: 4
+      type: reserved
+      reference:
+        ref: ieee8021as
+        clause: "10.5.1"
+
+    - id: versionPTP
+      sizeBits: 4
+      value: "0x2"
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.3"
+
+    - id: messageLength
+      sizeBits: 16
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.4"
+
+    - id: domainNumber
+      sizeBits: 8
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.5"
+
+    - id: reserved2
+      name: reserved
+      sizeBits: 8
+      type: reserved
+      reference:
+        ref: ieee8021as
+        clause: "10.5.1"
+
+    - id: flags
+      sizeBits: 16
+      type: subfield
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.6"
+
+    - id: correctionField
+      sizeBits: 64
+      value: "0x0"
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.7"
+
+    - id: reserved3
+      name: reserved
+      sizeBits: 32
+      type: reserved
+      reference:
+        ref: ieee8021as
+        clause: "10.5.1"
+
+    - id: sourcePortIdentity
+      sizeBits: 80
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.8"
+      subfields:
+        - id: clockIdentity
+          name: clockIdentity
+          sizeBits: 64
+        - id: portNumber
+          name: portNumber
+          sizeBits: 16
+
+    - id: sequenceId
+      sizeBits: 16
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.9"
+
+    - id: control
+      sizeBits: 8
+      type: field
+      value: "0x5"
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.10"
+
+    - id: logMessageInterval
+      sizeBits: 8
+      type: field
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2.2.11"

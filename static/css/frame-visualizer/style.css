@@ -1,0 +1,630 @@
+
+/* --------------------------------------------------
+   Ethernet frame visualizer
+   All styles are scoped to the component.
+-------------------------------------------------- */
+
+.frame-visualizer {
+  /* Light mode palette */
+  --ink: #202a32;
+  --muted: #65717b;
+  --rule: #66727b;
+
+  --surface: #ffffff;
+  --header-bg: #eef2f4;
+  --ruler-bg: #f7f8f8;
+  --ruler-border: #aeb6bb;
+  --cell-border: #d7dcdf;
+
+  --field: #39769a;
+  --subfield: #8a6caa;
+  --reserved: #a47b39;
+
+  --field-text: #1e2a31;
+  --field-meta: #4e5b63;
+  --field-ref: #365e73;
+  --continuation: #263f4d;
+
+  --subfield-text: #4f3b60;
+  --subfield-border: #5b456b;
+  --subfield-meta: #655575;
+
+  --extension-text: #53616a;
+  --extension-light: #f1f3f4;
+  --extension-dark: #e7eaec;
+  --extension-border: #9aa4aa;
+  --extension-outline: #aab2b7;
+
+  --error-bg: #fbefef;
+  --error-text: #692626;
+  --error-border: #a33;
+
+  --field-background: color-mix(in srgb, var(--field) 27%, var(--surface));
+  --subfield-background: color-mix(in srgb, var(--subfield) 27%, var(--surface));
+  --reserved-background: color-mix(in srgb, var(--reserved) 29%, var(--surface));
+
+  width: 100%;
+  min-width: 0;
+  margin: 1.5rem 0;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------
+   Dark mode palette
+-------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  .frame-visualizer {
+    --ink: #e5edf2;
+    --muted: #aab8c2;
+    --rule: #657581;
+
+    --surface: #202a32;
+    --header-bg: #2b3943;
+    --ruler-bg: #26343d;
+    --ruler-border: #53636e;
+    --cell-border: #455660;
+
+    --field: #5797bb;
+    --subfield: #a58ac2;
+    --reserved: #c39a55;
+
+    --field-text: #edf4f7;
+    --field-meta: #c0ccd3;
+    --field-ref: #a9d5e8;
+    --continuation: #d5e6ef;
+
+    --subfield-text: #e1d2ef;
+    --subfield-border: #aa91c3;
+    --subfield-meta: #c7b6d8;
+
+    --extension-text: #c0ccd3;
+    --extension-light: #34424a;
+    --extension-dark: #29343b;
+    --extension-border: #71818b;
+    --extension-outline: #71818b;
+
+    --error-bg: #3b2528;
+    --error-text: #f0c6c6;
+    --error-border: #d47b7b;
+
+    --field-background: color-mix(in srgb, var(--field) 43%, var(--surface));
+    --subfield-background: color-mix(in srgb, var(--subfield) 43%, var(--surface));
+    --reserved-background: color-mix(in srgb, var(--reserved) 43%, var(--surface));
+  }
+}
+
+.frame-visualizer,
+.frame-visualizer * {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------
+   Visualizer heading
+-------------------------------------------------- */
+
+.frame-visualizer .visualizer-header {
+  margin-bottom: 1rem;
+}
+
+.frame-visualizer .protocol-title {
+  margin: 0 0 0.25rem;
+  color: inherit;
+}
+
+.frame-visualizer .protocol-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------
+   Frame summary
+-------------------------------------------------- */
+
+.frame-visualizer .visualizer-summary,
+.frame-visualizer .summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  margin: 0 0 15px;
+  color: var(--muted);
+  font: 0.78rem/1.5 ui-monospace, monospace;
+}
+
+.frame-visualizer .visualizer-summary strong,
+.frame-visualizer .summary strong {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------
+   Frame container
+-------------------------------------------------- */
+
+.frame-visualizer .visualizer-frame,
+.frame-visualizer .frame {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+/* --------------------------------------------------
+   Compact common header
+-------------------------------------------------- */
+
+.frame-visualizer .compact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 9px 13px;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.frame-visualizer .compact-header-main {
+  min-width: 0;
+}
+
+.frame-visualizer .compact-header-name {
+  font-weight: 700;
+}
+
+.frame-visualizer .compact-header-description {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.frame-visualizer .compact-header-size {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font: 700 0.8rem ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------
+   Frame rows
+-------------------------------------------------- */
+
+.frame-visualizer .frame-row + .frame-row {
+  border-top: 1px solid var(--rule);
+}
+
+/* --------------------------------------------------
+   Byte offset ruler
+-------------------------------------------------- */
+
+.frame-visualizer .offsets {
+  display: grid;
+  min-height: 24px;
+  align-items: center;
+  color: var(--muted);
+  background: var(--ruler-bg);
+  border-bottom: 1px solid var(--ruler-border);
+  font: 10px ui-monospace, monospace;
+  text-align: center;
+}
+
+.frame-visualizer .offsets span {
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  box-shadow: inset -1px 0 0 var(--cell-border);
+}
+
+.frame-visualizer .offsets span:last-child {
+  box-shadow: none;
+}
+
+/* --------------------------------------------------
+   Main field grid
+-------------------------------------------------- */
+
+.frame-visualizer .field-track {
+  display: grid;
+  width: 100%;
+  min-height: 88px;
+  align-items: stretch;
+}
+
+.frame-visualizer .field {
+  position: relative;
+  min-width: 0;
+  min-height: 88px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  padding: 7px 0 6px;
+  overflow: hidden;
+  text-align: center;
+  color: var(--field-text);
+
+  border-right: 0;
+  box-shadow: inset -1px 0 rgba(127, 150, 163, 0.62);
+  z-index: 1;
+
+  background: var(--field-background);
+}
+
+.frame-visualizer .field-reserved {
+  background: var(--reserved-background);
+}
+
+.frame-visualizer .field-subfield {
+  background: var(--subfield-background);
+}
+
+/* --------------------------------------------------
+   Field continuation
+-------------------------------------------------- */
+
+.frame-visualizer .field.continues,
+.frame-visualizer .field.continues.continuation-start {
+  box-shadow: none;
+}
+
+.frame-visualizer .field.continues::after {
+  content: ">\A>\A>\A>\A>\A>\A>";
+
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: block;
+  white-space: pre;
+  text-align: center;
+
+  color: var(--continuation);
+  font: 700 10px/1.2 ui-monospace, monospace;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* --------------------------------------------------
+   Field labels and metadata
+-------------------------------------------------- */
+
+.frame-visualizer .field-name {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(8px, 0.9vw, 12px);
+  line-height: 1.12;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.frame-visualizer .field-meta,
+.frame-visualizer .field-value,
+.frame-visualizer .field-ref {
+  display: block;
+  max-width: 100%;
+  color: var(--field-meta);
+  font: 9px/1.15 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.frame-visualizer .field-ref {
+  color: var(--field-ref);
+}
+
+/* Small fields */
+
+.frame-visualizer .nibble {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.frame-visualizer .nibble .field-name {
+  font-size: clamp(7px, 0.78vw, 10px);
+  line-height: 1.02;
+}
+
+.frame-visualizer .nibble .field-meta {
+  font-size: 8px;
+}
+
+.frame-visualizer .nibble .field-value,
+.frame-visualizer .nibble .field-ref {
+  font-size: 7px;
+}
+
+/* --------------------------------------------------
+   Subfield grid
+-------------------------------------------------- */
+
+.frame-visualizer .subfield-track {
+  display: grid;
+  grid-template-rows: 1fr;
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+
+  flex: 1 1 auto;
+  align-self: stretch;
+
+  margin: 2px 0 0;
+
+  border-top: 1px solid
+    color-mix(in srgb, var(--subfield) 75%, transparent);
+}
+
+.frame-visualizer .subfield-part {
+  min-width: 0;
+  min-height: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+
+  padding: 2px 1px 0;
+
+  color: var(--subfield-text);
+  font: 7px/1.05 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.frame-visualizer .subfield-part-end {
+  box-shadow: inset -1px 0 0 var(--subfield-border);
+}
+
+.frame-visualizer .subfield-part-end:last-child {
+  box-shadow: none;
+}
+
+.frame-visualizer .subfield-part-continuation {
+  background: transparent;
+}
+
+.frame-visualizer .subfield-part-name {
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.frame-visualizer .subfield-part-meta,
+.frame-visualizer .subfield-part-value {
+  font-size: 6px;
+  line-height: 1.05;
+  color: var(--subfield-meta);
+  overflow-wrap: anywhere;
+}
+
+.frame-visualizer .field.has-subfields {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.frame-visualizer .field.has-subfields .subfield-track {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-height: 0;
+}
+
+.frame-visualizer .field.has-subfields .subfield-part {
+  height: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------
+   Variable extension preview
+-------------------------------------------------- */
+
+.frame-visualizer .field-extension {
+  color: var(--extension-text);
+
+  background: repeating-linear-gradient(
+    135deg,
+    var(--extension-light),
+    var(--extension-light) 7px,
+    var(--extension-dark) 7px,
+    var(--extension-dark) 14px
+  );
+
+  border-right: 1px dashed var(--extension-border);
+  outline: 1px dashed var(--extension-outline);
+  outline-offset: -3px;
+  opacity: 0.82;
+}
+
+/* --------------------------------------------------
+   Error message
+-------------------------------------------------- */
+
+.frame-visualizer .visualizer-error:not([hidden]),
+.frame-visualizer .error {
+  display: block;
+  margin: 12px 0;
+  padding: 9px 11px;
+
+  border-left: 3px solid var(--error-border);
+  background: var(--error-bg);
+
+  color: var(--error-text);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+/* --------------------------------------------------
+   Legend
+-------------------------------------------------- */
+
+.frame-visualizer .visualizer-legend,
+.frame-visualizer .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin: 11px 0 0;
+
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.frame-visualizer .key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.frame-visualizer .swatch {
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--rule);
+  display: inline-block;
+}
+
+.frame-visualizer .swatch.field {
+  background: var(--field-background);
+}
+
+.frame-visualizer .swatch.subfield {
+  background: var(--subfield-background);
+}
+
+.frame-visualizer .swatch.reserved {
+  background: var(--reserved-background);
+}
+
+.frame-visualizer .swatch.extension {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--extension-light),
+    var(--extension-light) 3px,
+    var(--extension-dark) 3px,
+    var(--extension-dark) 6px
+  );
+}
+
+/* --------------------------------------------------
+   Footnote
+-------------------------------------------------- */
+
+.frame-visualizer .visualizer-footnote,
+.frame-visualizer .footnote {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+/* --------------------------------------------------
+   Responsive layout
+-------------------------------------------------- */
+
+@media (max-width: 680px) {
+  .frame-visualizer .field-track,
+  .frame-visualizer .field {
+    min-height: 100px;
+  }
+
+  .frame-visualizer .field {
+    padding: 5px 0;
+  }
+
+  .frame-visualizer .field-name {
+    font-size: 9px;
+  }
+
+  .frame-visualizer .field-meta,
+  .frame-visualizer .field-value,
+  .frame-visualizer .field-ref {
+    font-size: 8px;
+  }
+
+  .frame-visualizer .nibble .field-name,
+  .frame-visualizer .nibble .field-meta,
+  .frame-visualizer .nibble .field-value,
+  .frame-visualizer .nibble .field-ref {
+    font-size: 7px;
+  }
+
+  .frame-visualizer .offsets {
+    min-height: 22px;
+    font-size: 9px;
+  }
+
+  .frame-visualizer .compact-header {
+    min-height: 46px;
+    padding: 7px 9px;
+  }
+
+  .frame-visualizer .subfield-part {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .frame-visualizer .subfield-part-meta,
+  .frame-visualizer .subfield-part-value {
+    font-size: 5px;
+  }
+}
+
+/* --------------------------------------------------
+   Print
+-------------------------------------------------- */
+
+@media print {
+  .frame-visualizer .frame,
+  .frame-visualizer .visualizer-frame {
+    break-inside: avoid;
+  }
+}
+
+/* --------------------------------------------------
+   Frame metadata footer
+-------------------------------------------------- */
+
+.frame-visualizer .visualizer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+
+  border-top: 1px solid var(--rule);
+}
+
+.frame-visualizer .visualizer-reference {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.frame-visualizer .visualizer-reference a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.frame-visualizer .visualizer-summary {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .frame-visualizer .visualizer-footer {
+    align-items: flex-start;
+  }
+
+  .frame-visualizer .visualizer-summary {
+    justify-content: flex-start;
+  }
+}

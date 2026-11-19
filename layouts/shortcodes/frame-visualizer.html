@@ -1,0 +1,58 @@
+
+{{- $dataPath := .Get "data" -}}
+
+{{- if not $dataPath -}}
+    {{- errorf "frame-visualizer shortcode requires a data parameter: %s" .Position -}}
+{{- end -}}
+
+{{- $parts := split $dataPath "/" -}}
+{{- $definition := site.Data -}}
+
+{{- range $parts -}}
+    {{- $definition = index $definition . -}}
+{{- end -}}
+
+{{- if not $definition -}}
+    {{- errorf "frame-visualizer: data file not found: data/%s.yaml" $dataPath -}}
+{{- end -}}
+
+{{- $ref := $definition.protocol.ref -}}
+
+{{- if not $ref -}}
+    {{- errorf "frame-visualizer: protocol.ref is required in data/%s.yaml" $dataPath -}}
+{{- end -}}
+
+{{- $reference := index site.Data.global_references (upper $ref) -}}
+
+{{- if not $reference -}}
+    {{- errorf "frame-visualizer: global reference '%s' not found in data/global_references.yaml" $ref -}}
+{{- end -}}
+
+{{- $referenceData := dict
+    "title" $reference.title
+    "year" $reference.year
+    "link" $reference.link
+-}}
+
+{{- $visualizerData := merge $definition (dict "globalReference" $referenceData) -}}
+
+{{- $id := printf "frame-visualizer-%d" .Ordinal -}}
+
+<link rel="stylesheet" href="{{ "css/frame-visualizer/style.css" | relURL }}">
+
+<div class="frame-visualizer" id="{{ $id }}">
+    <div class="visualizer-error" role="alert" hidden></div>
+
+    <div id="frame" class="visualizer-frame"></div>
+
+    <footer class="visualizer-footer">
+        <div id="protocolReference" class="visualizer-reference"></div>
+        <div id="summary" class="visualizer-summary"></div>
+    </footer>
+
+    <script type="application/json" class="visualizer-data">
+        {{- $visualizerData | jsonify | safeJS -}}
+    </script>
+</div>
+
+<script type="module" src="{{ "js/frame-visualizer/app.js" | relURL }}"></script>

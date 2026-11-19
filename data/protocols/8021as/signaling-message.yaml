@@ -1,0 +1,63 @@
+presentation:
+  colors:
+    field: "#39769a"
+    subfield: "#8a6caa"
+    reserved: "#a47b39"
+  display:
+    showOffsets: true
+    showFieldNames: true
+    showFieldSizes: true
+    showValues: true
+    showReferences: true
+protocol:
+  id: ieee-8021as-2011-gptp-announce-message
+  name: gPTP Signaling Message
+  ref: ieee8021as
+  clause: "10.5.4"
+
+frame:
+  layout:
+    rowWidthBits: 64
+    compactHeader: true
+  fields:
+    - id: header
+      name: gPTP Common Header
+      sizeBits: 272
+      type: field
+      reference:
+        ref: ieee8021as
+        clause: "10.5.2"
+    - id: targetPortIdentity
+      sizeBits: 80
+      reference:
+        ref: ieee8021as
+        value: "0xFF"
+        clause: "10.5.4.2.1"
+    - id: messageIntervalRequestTLV
+      name: message interval request TLV
+      sizeBits: 128
+      reference:
+        ref: ieee8021as
+        clause: "10.5.4.2.2"
+      subfields:
+        - id: tlvType
+          sizeBits: 16
+        - id: lengthField
+          sizeBits: 16
+          value: "0x16"
+        - id: organizationID
+          sizeBits: 24
+          value: "00-80-C2"
+        - id: organizationSubType
+          sizeBits: 24
+          value: "0x2"
+        - id: linkDelayInterval
+          sizeBits: 8
+        - id: timeSyncInterval
+          sizeBits: 8
+        - id: announceInterval
+          sizeBits: 8
+        - id: flags
+          sizeBits: 8
+        - id: reserved
+          sizeBits: 16
