@@ -11,6 +11,9 @@
   --rule: #66727b;
 
   --surface: #ffffff;
+  --container-background: #f5f7f8;
+  --container-border: #cbd3d8;
+  --container-shadow: 0 2px 7px rgba(32, 42, 50, 0.09);
   --header-bg: #eef2f4;
   --ruler-bg: #f7f8f8;
   --ruler-border: #aeb6bb;
@@ -45,10 +48,18 @@
 
   width: 100%;
   min-width: 0;
-  margin: 1.5rem 0;
+  margin: 1.75rem 0;
+  padding: 1rem;
+
   color: inherit;
   font-size: 0.9rem;
   line-height: 1.4;
+
+  background: var(--container-background);
+  border: 1px solid var(--container-border);
+  border-radius: 6px;
+  box-shadow: var(--container-shadow);
+  overflow: hidden;
 }
 
 /* --------------------------------------------------
@@ -62,6 +73,9 @@
     --rule: #657581;
 
     --surface: #202a32;
+    --container-background: #26333b;
+    --container-border: #53636e;
+    --container-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     --header-bg: #2b3943;
     --ruler-bg: #26343d;
     --ruler-border: #53636e;
