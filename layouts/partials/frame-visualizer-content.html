@@ -1,0 +1,18 @@
+
+{{- $id := .id -}}
+{{- $visualizerData := .visualizerData -}}
+
+<div class="frame-visualizer" id="{{ $id }}">
+    <div class="visualizer-error" role="alert" hidden></div>
+
+    <div id="frame" class="visualizer-frame"></div>
+
+    <footer class="visualizer-footer">
+        <div id="protocolReference" class="visualizer-reference"></div>
+        <div id="summary" class="visualizer-summary"></div>
+    </footer>
+
+    <script type="application/json" class="visualizer-data">
+        {{- $visualizerData | jsonify | safeJS -}}
+    </script>
+</div>

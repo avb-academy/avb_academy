@@ -1,0 +1,12 @@
+
+{{- $src := .src -}}
+{{- $alt := .alt -}}
+{{- $lightboxId := .lightboxId -}}
+
+<a href="#{{ $lightboxId }}" class="lightbox-link" title="{{ $alt }}">
+    <img src="{{ $src }}" alt="{{ $alt }}" class="figure-image lazy lightbox" loading="lazy" />
+</a>
+
+<a href="javascript:history.back();" class="lightbox-back" id="{{ $lightboxId }}">
+    <img src="{{ $src }}" alt="{{ $alt }}" class="lazy lightbox-image" loading="lazy" />
+</a>

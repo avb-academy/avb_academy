@@ -1,0 +1,21 @@
+
+{{- $id := .id -}}
+{{- $figNum := .figNum -}}
+{{- $title := .title -}}
+{{- $caption := .caption -}}
+{{- $content := .content -}}
+
+<figure{{ with $id }} id="{{ . }}"{{ end }}>
+    {{ $content | safeHTML }}
+
+    {{- if or $figNum $caption }}
+        {{- $figLabel := i18n "Fig." -}}
+        <figcaption>
+            {{- if $figNum -}}
+                {{ $figLabel }} {{ $figNum }}: {{ $title }}
+            {{- else -}}
+                {{ $caption }}
+            {{- end -}}
+        </figcaption>
+    {{- end }}
+</figure>

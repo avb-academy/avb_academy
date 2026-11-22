@@ -36,23 +36,34 @@
 
 {{- $visualizerData := merge $definition (dict "globalReference" $referenceData) -}}
 
-{{- $id := printf "frame-visualizer-%d" .Ordinal -}}
+{{/* Keep the visualizer ID independent of the figure ID */}}
+{{- $visualizerId := printf "frame-visualizer-%d" .Ordinal -}}
+
+{{/* Render the visualizer's inner HTML */}}
+{{- $visualizerContent := partial "frame-visualizer-content.html" (dict
+    "id" $visualizerId
+    "visualizerData" $visualizerData
+) -}}
+
+{{/* Figure parameters */}}
+{{- $figNum := .Get "fig-num" -}}
+{{- $title := .Get "title" -}}
+{{- $figId := .Get "id" -}}
+{{- $caption := .Get "caption" -}}
 
 <link rel="stylesheet" href="{{ "css/frame-visualizer/style.css" | relURL }}">
 
-<div class="frame-visualizer" id="{{ $id }}">
-    <div class="visualizer-error" role="alert" hidden></div>
-
-    <div id="frame" class="visualizer-frame"></div>
-
-    <footer class="visualizer-footer">
-        <div id="protocolReference" class="visualizer-reference"></div>
-        <div id="summary" class="visualizer-summary"></div>
-    </footer>
-
-    <script type="application/json" class="visualizer-data">
-        {{- $visualizerData | jsonify | safeJS -}}
-    </script>
-</div>
+{{/* Render with a figure wrapper only when figure parameters are supplied */}}
+{{- if or $figNum $title $figId $caption -}}
+    {{- partial "figure.html" (dict
+        "id" $figId
+        "figNum" $figNum
+        "title" $title
+        "caption" $caption
+        "content" $visualizerContent
+    ) -}}
+{{- else -}}
+    {{- $visualizerContent | safeHTML -}}
+{{- end }}
 
 <script type="module" src="{{ "js/frame-visualizer/app.js" | relURL }}"></script>

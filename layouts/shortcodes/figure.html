@@ -1,3 +1,4 @@
+
 {{/* Get parameters */}}
 {{ $src := .Get "src" | string }}
 {{ $alt := .Get "alt" | string }}
@@ -21,26 +22,21 @@
 
 {{/* If localized file does NOT exist, fall back to original src */}}
 {{ if not $localizedFileExists }}
-  {{ $localizedSrc = $src }}
+    {{ $localizedSrc = $src }}
 {{ end }}
 
-<figure id="{{ $figId }}">
-  <!-- Lightbox trigger -->
-  <a href="#{{ $lightboxId }}" class="lightbox-link" title="{{ $alt }}">
-    <img src="{{ $localizedSrc }}" alt="{{ $alt }}" class="figure-image lazy lightbox" loading="lazy" />
-  </a>
+{{/* Render image-specific content */}}
+{{ $imageContent := partial "image-figure-content.html" (dict
+    "src" $localizedSrc
+    "alt" $alt
+    "lightboxId" $lightboxId
+) }}
 
-  <!-- Lightbox target -->
-  <a href="javascript:history.back();" class="lightbox-back" id="{{ $lightboxId }}">
-    <img src="{{ $localizedSrc }}" alt="{{ $alt }}" class="lazy lightbox-image" loading="lazy" />
-  </a>
-
-  {{/* Figure caption */}}
-  {{ $figLabel := i18n "Fig." }}
-
-  {{ if $figNum }}
-    <figcaption>{{ $figLabel }} {{ $figNum }}: {{ $title }}</figcaption>
-  {{ else if $caption }}
-    <figcaption>{{ $caption }}</figcaption>
-  {{ end }}
-</figure>
+{{/* Render common figure wrapper and caption */}}
+{{ partial "figure.html" (dict
+    "id" $figId
+    "figNum" $figNum
+    "title" $title
+    "caption" $caption
+    "content" $imageContent
+) }}
