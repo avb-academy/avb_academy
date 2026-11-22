@@ -31,6 +31,10 @@ The election considers the following attributes, in order of priority:
 
 ### priority1
 
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="8.6.2.1">}}, Table 8-2
+{{% /notice %}}
+
 The `priority1` field is the first considered attribute in the {{< tooltip "BTCA">}}. It describes the type of the system the clock sits in. The lower the quality, the better the clock.  The 802.1AS specification recommends three default values:
 
 <!-- IEEE 802.1AS-2011, Table 8-2—Default values for priority1, for the respective media -->
@@ -44,6 +48,11 @@ The `priority1` field is the first considered attribute in the {{< tooltip "BTCA
 The `priority1` value can be used to force a specific device to become the {{< tooltip "GM">}}. This is only recommended for special situations. Using the default values results in a stable system.
 
 ### clockClass
+
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="8.6.2.2">}}  
+{{< global_reference ref="IEEE1588" clause="7.6.2.4">}}, Table 5
+{{% /notice %}}
 
 The `clockClass` tells you how reliable the time is that a device distributes when it acts as the {{< tooltip "GM" >}}. The value of the `clockClass` is based on how closely its time is tied to an official reference. An example for an official reference is GPS time.  
 The `clockClass` is used by the {{< tooltip "BTCA">}} as part of the Grandmaster selection process. It is considered after [priority1](#priority1). Lower values are preferred.  
@@ -60,6 +69,10 @@ The values for the `clockClass` are
 | 255 | A clock that is not suitable to become Grandmaster and is therefore excluded as a candidate in the BMCA. |
 
 ### clockAccuracy
+
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="8.6.2.3">}}
+{{% /notice %}}
 
 The `clockAccuracy` parameter describes how closely the time of a ClockLeader matches a reference time. It represents the maximum expected deviation between the local clock and the reference.  
 Lower values indicate higher accuracy. During the {{< tooltip "BTCA">}}, clocks with better accuracy are preferred.  
@@ -79,6 +92,10 @@ The specified accuracy windows range from 25ns to more than 10s:
 | 0x28  | within 250us  | 0x31  | >10s          |
 
 ### offsetScaledLogVariance
+
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="8.6.2.4">}}
+{{% /notice %}}
 
 The `offsetScaledLogVariance` is an estimate of the {{< tooltip "gPTP">}} variance. It describes the precision and frequency stability of the ClockMaster.  
 For connaisseurs of formulas and deep math it is recommended to read through {{< global_reference ref="IEEE1588" clause="7.6.3" >}}. Everybody else can enjoy this summary in the meantime.
@@ -108,6 +125,10 @@ The largest representable variance corresponds to an extremely unstable or unkno
 A value of 0xFFFF also indicates that the variance is too large to represent or has not been computed.
 
 ### priority2
+
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="8.6.2.5">}}
+{{% /notice %}}
 
 The `priority2` field allows fine tuning of the clock selection in the {{< tooltip "BTCA">}}. The default value is 248.  
 It is evaluated after `priority1`, `clockClass`, `clockAccuracy`, and `offsetScaledLogVariance`. This means it is only used when multiple clocks are otherwise considered equal.  
