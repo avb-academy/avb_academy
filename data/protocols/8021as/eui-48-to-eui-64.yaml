@@ -15,6 +15,7 @@ frame:
 
     - id: inserted-bytes
       name: Inserted Bytes
+      type: subfield
       sizeBits: 16
       value: "0xFFFE"
 
