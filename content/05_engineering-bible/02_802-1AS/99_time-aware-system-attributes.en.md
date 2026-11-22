@@ -141,3 +141,28 @@ This way, the `clockIdentity` retains a relationship with the device's MAC addre
 The organization assigning the MAC address is responsible for ensuring that it is used to generate only one `clockIdentity`. This ensures that different clocks can be distinguished from one another.
 
 One special value is reserved: `0xFFFFFFFFFFFFFFFF`. It represents all clocks in the gPTP domain rather than an individual clock.
+
+## timeSource
+
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="8.6.2.7">}}, Table 8-3  
+{{< global_reference ref="IEEE1588" clause="7.6.2.6">}}
+{{% /notice %}}
+
+The `timeSource` attribute describes the origin of the time used by a {{< tooltip "GM">}}. It provides information about how the clock obtains its time, for example from a satellite-based timing system, an atomic clock, or an internal oscillator.
+
+This attribute is purely informational and does not influence the selection of the {{< tooltip "GM" >}}. If the time source is known when the device initializes, the corresponding value is used. Otherwise, the attribute defaults to `0xA0` (INTERNAL_OSCILLATOR).
+
+The following values are defined:
+
+| Value | Time Source | Description |
+|---|---|---|
+| `0x10` | ATOMIC_CLOCK | The time is obtained from a clock based on atomic resonance, calibrated against international standards for frequency and time. |
+| `0x20` | GPS | The clock is synchronized to a satellite-based system that distributes time and frequency tied to international standards. This includes systems such as GPS and Galileo. |
+| `0x30` | TERRESTRIAL_RADIO | The clock is synchronized through a terrestrial radio system that distributes time and frequency tied to international standards. |
+| `0x40` | PTP | The clock is synchronized to an IEEE 1588 PTP time source outside the gPTP domain. |
+| `0x50` | NTP | The clock is synchronized via {{< tooltip "NTP" >}} to servers that distribute time and frequency tied to international standards. |
+| `0x60` | HAND_SET | The time has been manually set by a person using a human interface, based on observation of an international standards source of time. |
+| `0x90` | OTHER | The time comes from a source not covered by the other categories, or the source is unknown. |
+| `0xA0` | INTERNAL_OSCILLATOR | The clock uses a free-running oscillator that is neither based on atomic resonance nor calibrated against international standards. Its time reference is arbitrary or unknown. |
+
