@@ -27,7 +27,8 @@ The `neighborRateRatio` calculation compensates for this effect by estimating ho
 ## Definition of neighborRateRatio
 
 {{% notice info %}}
-Sec. 10.2.4.6, Sec. 14.6.10
+{{< global_reference ref="IEEE8021AS" clause="10.2.4.6">}}  
+{{< global_reference ref="IEEE8021AS" clause="14.6.10">}}
 {{% /notice %}}
 
 The `neighborRateRatio` describes the measured ratio between the frequency of the clock of entity at the time-aware system at the other end of the link, and the frequency of the local entity.
@@ -55,7 +56,7 @@ For example, {{< imath >}} neighborRateRatio = 1.000001{{< /imath >}} means that
 ## Computation Process
 
 {{% notice info %}}
-Sec. 11.2.15.2.3 
+{{< global_reference ref="IEEE8021AS" clause="11.2.15.2.3">}}
 {{% /notice %}}
 
 The `neighborRateRatio` is estimated using timestamps conveyed by successive `Pdelay_Resp` and `Pdelay_Resp_Follow_Up` messages that are exchanged during the peer delay mechanism described in the [Propagation Delay Measurement process](01_propagation-delay-measurement.md).

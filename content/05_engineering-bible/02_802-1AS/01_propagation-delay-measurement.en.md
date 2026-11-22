@@ -12,7 +12,7 @@ weight: 2
 {{% /notice %}}
 
 {{% notice info %}}
-Sec. 11.1.2
+{{< global_reference ref="IEEE8021AS" clause="11.1.2">}}
 {{% /notice %}}
 
 The peer delay mechanism is used to measure the propagation delay between two network ports. Each port performs the propagation delay measurement independently. Therefore, both link partners determine the link delay from their own perspective. The mechanism is depicted in [Fig. 1](#fig-propagation-delay-measurement):
@@ -29,7 +29,7 @@ The peer delay mechanism is used to measure the propagation delay between two ne
 Once all timestamps are available, the initiator can calculate the mean propagation delay {{< imath >}} D {{< /imath >}}:
 
 {{% notice info %}}
-IEEE802.1AS-2011, Eq. 11-1
+{{< global_reference ref="IEEE8021AS">}}, Eq. 11-1
 {{% /notice %}}
 {{< math >}}
 t_{ir} &= t_2 - t_1 \\
@@ -70,8 +70,11 @@ In this idealized example, the calculated delay corresponds to a cable length of
 However, in real systems the measured propagation delay does not represent pure cable propagation delay. It also includes delays introduced by the {{< tooltip "PHYs" "PHY">}}, magnetics, and internal processing on both link partners. Therefore, the calculated length should be interpreted as an approximation and not as the actual physical cable length.
 
 ## NeighborPropDelayThresh and System Implications
+{{% notice info %}}
+{{< global_reference ref="MILANSpec" clause="4.2.6.1.1" >}}
+{{% /notice %}}
 
-As specified in {{< global_reference ref="MILANSpec" clause="4.2.6.1.1" >}}, the maximum value of `neighborPropDelayThresh` is set to {{< imath >}} 800ns {{< /imath >}} for copper-based links using 100BASE-TX and 1000BASE-T. The `neighborPropDelayThresh` is disabled for fiber-based connections.
+The maximum value of `neighborPropDelayThresh` is set to {{< imath >}} 800ns {{< /imath >}} for copper-based links using 100BASE-TX and 1000BASE-T. The `neighborPropDelayThresh` is disabled for fiber-based connections.
 
 Using the same calculation as above, this would correspond to a maximum cable length of:
 
