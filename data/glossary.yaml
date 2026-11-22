@@ -123,14 +123,10 @@ Delay:
     - PTO
   en:
     short: 'The time offset applied to a Stream before playback.'
-    explanation: 'In audio streaming, Delay refers to the time offset applied to a {{< tooltip "Stream">}} before it is played out.   The technical specification defines this as Presentation Time Offset ({{< tooltip "PTO">}}), while the Milan Manager refers to it as Presentation Time.   Regardless of terminology, the function remains the same: it ensures that streams are synchronized by introducing a controlled delay before playback.''
-
-      '
+    explanation: 'In audio streaming, Delay refers to the time offset applied to a {{< tooltip "Stream">}} before it is played out.   The technical specification defines this as Presentation Time Offset ({{< tooltip "PTO">}}), while the Milan Manager refers to it as Presentation Time.   Regardless of terminology, the function remains the same: it ensures that streams are synchronized by introducing a controlled delay before playback.'
   de:
     short: 'Verzögerung bis zur Ausspielung.'
-    explanation: 'Im Audio-Streaming bezeichnet „Verzögerung“ den Zeitversatz, der auf einen {{< tooltip "Stream">}} angewendet wird, bevor er wiedergegeben wird.   Die technische Spezifikation definiert dies als Presentation Time Offset ({{< tooltip "PTO">}}), während der Milan Manager davon als "Presentation Time" spricht.   Unabhängig von der Terminologie bleibt die Funktion dieselbe: Sie sorgt dafür, dass Streams synchronisiert werden, indem vor der Wiedergabe eine kontrollierte Verzögerung eingeführt wird.''
-
-      '
+    explanation: 'Im Audio-Streaming bezeichnet „Verzögerung“ den Zeitversatz, der auf einen {{< tooltip "Stream">}} angewendet wird, bevor er wiedergegeben wird.   Die technische Spezifikation definiert dies als Presentation Time Offset ({{< tooltip "PTO">}}), während der Milan Manager davon als "Presentation Time" spricht.   Unabhängig von der Terminologie bleibt die Funktion dieselbe: Sie sorgt dafür, dass Streams synchronisiert werden, indem vor der Wiedergabe eine kontrollierte Verzögerung eingeführt wird.'
 
 EPON:
   en:
@@ -140,7 +136,17 @@ EPON:
     short: 'Ethernet Passive Optical Network'
     explanation: 'Ein passives optisches Netzwerk das Ethernet als Übertragungsprotokoll verwendet und optische Splitter ohne Stromversorgung zur Signalverteilung nutzt.'
 
+EUI:
+  en:
+    short: Extended Unique Identifier
+    explanation: An {{< tooltip "IEEE" >}} defined hardware/network identifier format.
+  de:
+    short: Erweiterterter Eindeutiger Identitifikator
+    explanation: Ein von {{< tooltip "IEEE" >}} definiertes Format für Hardware- und Netzwerkkennungen.
+
 Egress port:
+  aliases:
+    - egress
   en:
     short: 'Traffic exit port.'
     explanation: 'Describes a port through which traffic is exiting a device. Used to describe the traffic flow in a {{< tooltip "Switch">}}.'
@@ -208,6 +214,8 @@ IP:
     explanation: 'Stellt logische Adressierung bereit und ermöglicht das Routing von Netzwerkverkehr über mehrere Netzwerke hinweg.'
 
 Ingress port:
+  aliases:
+    - ingress
   en:
     short: 'Traffic input port.'
     explanation: 'Describes a port through which traffic is entering a device. Used to describe the traffic flow in a {{< tooltip "Switch">}}.'
@@ -543,6 +551,14 @@ neighborRateRatio:
     explanation: 'Describes how fast the clock of the link partner runs relative to the local clock. See: [Neighbor Rate Ratio Measurement](05_engineering-bible/02_802-1AS/02_neighbor-rate-ratio-measurement.md)'
   de:
     explanation: 'Beschreibt wie schnell the Uhr des Linkpartners läuft relativ zur eigenen Uhr. Siehe [Neighbor Rate Ratio Measurement](05_engineering-bible/02_802-1AS/02_neighbor-rate-ratio-measurement.md) für weitere Details.'
+
+NTP:
+  en:
+    short: Network Time Protocol
+    explanation: Clock synchronisation over variable latency networks.
+  de:
+    short: Network Time Protocol
+    explanation: Zeitsynchronisation über Netzwerke mit variabler Latenz.
 
 offsetScaledLogVariance:
   en:
