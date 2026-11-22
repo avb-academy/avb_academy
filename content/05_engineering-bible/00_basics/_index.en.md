@@ -63,45 +63,7 @@ An Ethernet frame with the relevant layer 2 fields is shown in [Fig. 2](#fig-eth
 Before looking into the individual fields, it is important to understand that the Ethernet frame defines how data is structured on the wire. Each field has a fixed position and size, allowing all devices in the network to interpret the frame correctly.  
 Note that the Ethernet frame shown here focuses on the layer 2 payload structure. Lower-level fields such as the preamble and start frame delimiter (SFD), which are used for synchronization on the physical layer, are omitted for clarity.
 
-{{< table-figure id="fig-ethernet-frame" fig-num="2" title="Fields in an Ethernet Frame" >}}
-<table>
-  <tr>
-    <th colspan="6"><a href=#destination-mac>Destination MAC</a></th>
-    <th colspan="6"><a href=#source-mac>Source MAC</a></th>
-    <th colspan="4"><a href=#q-tag>Q tag</a></th>
-    <th colspan="2"><a href=#ethertype>EtherType</a></th>
-    <th colspan="5"><a href=#payload>Payload</a></th>
-    <th colspan="4"><a href=#cyclic-redundancy-check>CRC</a></th>
-  </tr>
-  <tr>
-    <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td>
-    <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td>
-    <td>1</td><td>2</td><td>3</td>
-    <td>4</td>
-    <td>1</td><td>2</td>
-    <td>1</td><td>2</td><td>3</td><td>...</td><td>n</td>
-    <td>1</td><td>2</td><td>3</td><td>4</td>
-  </tr>
-  <tr>
-    <td colspan="6"></td>
-    <td colspan="6"></td>
-    <td colspan="2"><a href=#tag-protocol-identifier>TPID</a></td>
-    <td colspan="2"><a href=#priority-code-point>PCP</a>, <a href=#drop-eligible-indicator>DEI</a>, <a href=#virtual-lan-identifier>VID</a></td>
-    <td colspan="2"></td>
-    <td colspan="5">n = 42 to 1500</td>
-    <td colspan="4"></td>
-  </tr>
-  <tr>
-    <td>00</td><td>1D</td><td>C1</td><td>00</td><td>00</td><td>00</td>
-    <td>00</td><td>1B</td><td>C5</td><td>0A</td><td>C0</td><td>00</td>
-    <td>81</td><td>00</td>
-    <td>60</td><td>02</td>
-    <td>22</td><td>F0</td>
-    <td>XX</td><td>XX</td><td>XX</td><td>XX</td><td>XX</td>
-    <td></td><td></td><td></td><td></td>
-  </tr>
-</table>
-{{< /table-figure >}}
+{{< frame-visualizer data="protocols/ethernet/ethernet-frame" >}}
 
 In Milan-AVB networks, Ethernet frames are used to transport both control information and time-sensitive media streams. The correct interpretation of these fields is essential for interoperability between devices.
 
