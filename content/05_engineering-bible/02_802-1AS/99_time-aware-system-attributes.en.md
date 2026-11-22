@@ -113,3 +113,31 @@ It is evaluated after `priority1`, `clockClass`, `clockAccuracy`, and `offsetSca
 Lower values are preferred. The ordering is identical to the `priority1` field.
 
 The `priority2` field provides a final configurable tie breaker before the selection falls back to the MAC address.
+
+## clockIdentity
+
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause=8.5.2.2 >}}
+{{% /notice %}}
+
+Every time-aware system participating in gPTP has a unique identifier called the `clockIdentity`. It allows other devices in the network to distinguish between the different clocks, for example when determining which clock should become the {{< tooltip "GM" >}}.
+
+The identifier is 8 bytes long and is derived from the Ethernet MAC address of the device. To create it, the 6-byte MAC address is extended to an 8-byte value by inserting `0xFFFE` between the {{< tooltip "OUI" >}} (the first three bytes) and the remaining three bytes of the MAC address.
+
+For example, consider a device with the MAC address `0x3CC0C65BCEDE`:
+
+{{< frame-visualizer data="protocols/8021as/eui-48-to-eui-64" >}}
+
+| | Value |
+|---|---|
+| MAC address | `3C:C0:C6:5B:CE:DE` |
+| OUI | `3C:C0:C6` |
+| Inserted bytes | `FF:FE` |
+| Extension identifier | `5B:CE:DE` |
+| clockIdentity | `3C:C0:C6:FF:FE:5B:CE:DE` |
+
+This way, the `clockIdentity` retains a relationship with the device's MAC address while providing the 8-byte identifier required by gPTP.
+
+The organization assigning the MAC address is responsible for ensuring that it is used to generate only one `clockIdentity`. This ensures that different clocks can be distinguished from one another.
+
+One special value is reserved: `0xFFFFFFFFFFFFFFFF`. It represents all clocks in the gPTP domain rather than an individual clock.

@@ -1,0 +1,24 @@
+protocol:
+  id: gptp-clock-identity
+  name: gPTP clockIdentity
+  ref: ieee8021as
+
+frame:
+  layout:
+    rowWidthBits: 64
+
+  fields:
+    - id: oui
+      name: OUI
+      sizeBits: 24
+      value: "0x3CC0C6"
+
+    - id: inserted-bytes
+      name: Inserted Bytes
+      sizeBits: 16
+      value: "0xFFFE"
+
+    - id: extension-identifier
+      name: Extension Identifier
+      sizeBits: 24
+      value: "0x5BCEDE"
