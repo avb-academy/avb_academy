@@ -166,3 +166,10 @@ The following values are defined:
 | `0x90` | OTHER | The time comes from a source not covered by the other categories, or the source is unknown. |
 | `0xA0` | INTERNAL_OSCILLATOR | The clock uses a free-running oscillator that is neither based on atomic resonance nor calibrated against international standards. Its time reference is arbitrary or unknown. |
 
+## numberPorts
+
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="8.6.2.8">}}
+{{% /notice %}}
+
+Attribute to indicate the number of ports of the time-aware system.
