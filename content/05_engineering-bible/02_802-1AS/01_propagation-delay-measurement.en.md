@@ -71,7 +71,7 @@ However, in real systems the measured propagation delay does not represent pure 
 
 ## NeighborPropDelayThresh and System Implications
 {{% notice info %}}
-{{< global_reference ref="MILANSpec" clause="4.2.6.1.1" >}}
+{{< global_reference ref="MILANSpec1v2" clause="4.2.6.1.1" >}}
 {{% /notice %}}
 
 The maximum value of `neighborPropDelayThresh` is set to {{< imath >}} 800ns {{< /imath >}} for copper-based links using 100BASE-TX and 1000BASE-T. The `neighborPropDelayThresh` is disabled for fiber-based connections.
