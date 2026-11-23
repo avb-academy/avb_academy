@@ -4,6 +4,13 @@
 /**
  * Render a prepared protocol frame into the page.
  */
+/**
+ * Render a prepared protocol frame into the page.
+ */
+
+/**
+ * Render a prepared protocol frame into the page.
+ */
 export function renderFrame(data, preparedFrame, root) {
     const display = data.presentation?.display || {};
     const colors = data.presentation?.colors || {};
@@ -13,6 +20,8 @@ export function renderFrame(data, preparedFrame, root) {
     const showSizes = display.showFieldSizes !== false;
     const showValues = display.showValues !== false;
     const showReferences = display.showReferences !== false;
+
+    const clickable = data.clickable === true;
 
     const language =
         document.documentElement.lang === "de" ? "de" : "en";
@@ -26,12 +35,14 @@ export function renderFrame(data, preparedFrame, root) {
         showSizes,
         showValues,
         showReferences,
+        clickable,
         language
     });
 
     renderProtocolReference(data, root);
     renderSummary(preparedFrame, root);
 }
+
 
 
 /**
@@ -133,12 +144,6 @@ function renderSummary(frame, root) {
     });
 }
 
-
-/**
- * Render the compact representation of the gPTP Common Header.
- *
- * The header remains part of the calculated frame length and offsets.
- */
 /**
  * Render the gPTP Common Header as a regular frame field.
  *
@@ -181,6 +186,7 @@ function renderCompactHeader(header, options) {
             showSizes: options.showSizes,
             showValues: options.showValues,
             showReferences: options.showReferences,
+            clickable: options.clickable,
             language: options.language
         }
     );
@@ -190,6 +196,7 @@ function renderCompactHeader(header, options) {
 
     return row;
 }
+
 
 /**
  * Render a condensed byte-offset ruler for the Common Header.
@@ -249,6 +256,7 @@ function renderCompactOffsetRuler(sizeBits) {
 
     return ruler;
 }
+
 
 /**
  * Render all rows of the frame.
@@ -334,6 +342,7 @@ function renderFrameRows(frame, options) {
                     showSizes: options.showSizes,
                     showValues: options.showValues,
                     showReferences: options.showReferences,
+                    clickable: options.clickable,
                     language: options.language
                 }
             );
@@ -413,13 +422,13 @@ function renderOffsetRuler(rowStart, rowEnd, rowWidth) {
 }
 
 
+
 /**
  * Render one visible segment of a field.
  *
  * A field can be split across multiple rows. Its global offset and
  * total size remain unchanged; only the visible segment is rendered.
  */
-
 function renderFieldSegment(field, options) {
     const {
         fieldStart,
@@ -431,6 +440,7 @@ function renderFieldSegment(field, options) {
         showSizes,
         showValues,
         showReferences,
+        clickable,
         language
     } = options;
 
@@ -496,10 +506,20 @@ function renderFieldSegment(field, options) {
 
     // Field name.
     if (showNames) {
-        const name = document.createElement("span");
+        const name = document.createElement(
+            clickable && field.id ? "a" : "span"
+        );
 
-        name.className = "field-name";
+        name.className = clickable && field.id
+            ? "field-name field-name-link"
+            : "field-name";
+
         name.textContent = field.name;
+
+        if (clickable && field.id) {
+            name.href =
+                `${window.location.pathname}#${encodeURIComponent(field.id.toLowerCase())}`;
+        }
 
         cell.append(name);
     }

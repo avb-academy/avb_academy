@@ -84,6 +84,7 @@
     --reserved: #2b3943;
 
     --field-text: #edf4f7;
+    --field-link: #D6E8F0;
     --field-meta: #c0ccd3;
     --field-ref: #a9d5e8;
     --continuation: #d5e6ef;
@@ -599,4 +600,31 @@
   .frame-visualizer .visualizer-summary {
     justify-content: flex-start;
   }
+}
+
+/* --------------------------------------------------
+   Clickable field names
+-------------------------------------------------- */
+
+#R-body-inner .frame-visualizer a.field-name-link:not(.tooltip):not(.no-triangle):not(.btn) {
+    color: var(--field-link, inherit);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+#R-body-inner .frame-visualizer a.field-name-link:hover {
+    text-decoration-thickness: 2px;
+}
+
+#R-body-inner .frame-visualizer a.field-name-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Suppress the content-link triangle added by custom.css */
+#R-body-inner .frame-visualizer a.field-name-link::before {
+    content: none !important;
+    display: none !important;
 }
