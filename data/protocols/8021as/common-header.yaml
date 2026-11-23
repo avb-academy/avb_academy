@@ -2,10 +2,6 @@
 # Protocol data and presentation metadata are intentionally kept together,
 # but in separate sections. All offsets and sizes are expressed in bits.
 presentation:
-  colors:
-    field: "#39769a"
-    subfield: "#8a6caa"
-    reserved: "#a47b39"
   display:
     showOffsets: true
     showFieldNames: true
