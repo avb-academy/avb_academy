@@ -56,6 +56,7 @@ frame:
 
     - id: domainNumber
       sizeBits: 8
+      value: "0x00"
       reference:
         ref: ieee8021as
         clause: "10.5.2.2.5"
@@ -112,7 +113,6 @@ frame:
     - id: control
       sizeBits: 8
       type: field
-      value: "0x5"
       reference:
         ref: ieee8021as
         clause: "10.5.2.2.10"
