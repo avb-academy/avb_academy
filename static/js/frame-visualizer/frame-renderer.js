@@ -38,20 +38,23 @@ export function renderFrame(data, preparedFrame, root) {
  * Apply presentation colors as CSS custom properties.
  */
 function applyColors(colors, root) {
-    root.style.setProperty(
-        "--field",
-        colors.field || "#39769a"
-    );
+    if (colors.field) {
+        root.style.setProperty("--field", colors.field);
+    } else {
+        root.style.removeProperty("--field");
+    }
 
-    root.style.setProperty(
-        "--subfield",
-        colors.subfield || "#8a6caa"
-    );
+    if (colors.subfield) {
+        root.style.setProperty("--subfield", colors.subfield);
+    } else {
+        root.style.removeProperty("--subfield");
+    }
 
-    root.style.setProperty(
-        "--reserved",
-        colors.reserved || "#a47b39"
-    );
+    if (colors.reserved) {
+        root.style.setProperty("--reserved", colors.reserved);
+    } else {
+        root.style.removeProperty("--reserved");
+    }
 }
 
 /**
@@ -136,40 +139,116 @@ function renderSummary(frame, root) {
  *
  * The header remains part of the calculated frame length and offsets.
  */
-function renderCompactHeader(header) {
-    const bar = document.createElement("div");
-    bar.className = "compact-header";
+/**
+ * Render the gPTP Common Header as a regular frame field.
+ *
+ * The header remains part of the frame and uses the same
+ * field rendering and styling as all other fields.
+ *
+ * Its byte ruler is condensed to show the first two bytes,
+ * an ellipsis and the final byte.
+ */
+function renderCompactHeader(header, options) {
+    const row = document.createElement("section");
 
-    const main = document.createElement("div");
-    main.className = "compact-header-main";
+    row.className = "frame-row compact-header-row";
+    row.setAttribute(
+        "aria-label",
+        `Common Header, bits 0–${header.sizeBits - 1}`
+    );
 
-    const name = document.createElement("div");
-    name.className = "compact-header-name";
-    name.textContent = header.name;
-
-    main.append(name);
-
-    if (header.description) {
-        const description = document.createElement("div");
-
-        description.className = "compact-header-description";
-        description.textContent = getLocalizedText(
-            header.description
+    if (options.showOffsets) {
+        row.append(
+            renderCompactOffsetRuler(header.sizeBits)
         );
-
-        main.append(description);
     }
 
-    const size = document.createElement("div");
-    size.className = "compact-header-size";
-    size.textContent =
-        `${header.sizeBits} bits · ${header.sizeBits / 8} octets`;
+    const track = document.createElement("div");
 
-    bar.append(main, size);
+    track.className = "field-track";
+    track.style.gridTemplateColumns =
+        `repeat(${header.sizeBits}, minmax(0, 1fr))`;
 
-    return bar;
+    const cell = renderFieldSegment(
+        header,
+        {
+            fieldStart: header.offsetBits,
+            fieldEnd: header.offsetBits + header.sizeBits,
+            segmentStart: header.offsetBits,
+            segmentEnd: header.offsetBits + header.sizeBits,
+            rowStart: 0,
+            showNames: options.showNames,
+            showSizes: options.showSizes,
+            showValues: options.showValues,
+            showReferences: options.showReferences,
+            language: options.language
+        }
+    );
+
+    track.append(cell);
+    row.append(track);
+
+    return row;
 }
 
+/**
+ * Render a condensed byte-offset ruler for the Common Header.
+ *
+ * Shows byte 0, byte 1, an ellipsis and the final byte.
+ * The underlying grid retains the actual bit positions.
+ */
+function renderCompactOffsetRuler(sizeBits) {
+    const ruler = document.createElement("div");
+
+    ruler.className = "offsets compact-offsets";
+    ruler.style.gridTemplateColumns =
+        `repeat(${sizeBits}, minmax(0, 1fr))`;
+
+    const byteCount = Math.ceil(sizeBits / 8);
+
+    function addLabel(label, byteStart, byteSpan) {
+        const element = document.createElement("span");
+
+        element.style.gridColumn =
+            `${byteStart * 8 + 1} / span ${byteSpan * 8}`;
+
+        element.textContent = label;
+
+        ruler.append(element);
+    }
+
+    if (byteCount <= 3) {
+        for (let byte = 0; byte < byteCount; byte++) {
+            const remainingBits = sizeBits - byte * 8;
+            const spanBits = Math.min(8, remainingBits);
+
+            const element = document.createElement("span");
+
+            element.style.gridColumn =
+                `${byte * 8 + 1} / span ${spanBits}`;
+
+            element.textContent = String(byte);
+
+            ruler.append(element);
+        }
+    } else {
+        addLabel("0", 0, 1);
+        addLabel("1", 1, 1);
+        addLabel("…", 2, byteCount - 3);
+        addLabel(
+            String(byteCount - 1),
+            byteCount - 1,
+            1
+        );
+    }
+
+    ruler.setAttribute(
+        "aria-label",
+        `Byte offsets from 0 to ${byteCount - 1}`
+    );
+
+    return ruler;
+}
 
 /**
  * Render all rows of the frame.
@@ -189,7 +268,7 @@ function renderFrameRows(frame, options) {
 
     if (frame.compactHeader) {
         container.append(
-            renderCompactHeader(frame.header)
+            renderCompactHeader(frame.header, options)
         );
     }
 

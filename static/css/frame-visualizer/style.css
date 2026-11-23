@@ -14,14 +14,13 @@
   --container-background: #f5f7f8;
   --container-border: #cbd3d8;
   --container-shadow: 0 2px 7px rgba(32, 42, 50, 0.09);
-  --header-bg: #eef2f4;
   --ruler-bg: #f7f8f8;
   --ruler-border: #aeb6bb;
   --cell-border: #d7dcdf;
 
   --field: #39769a;
   --subfield: #8a6caa;
-  --reserved: #a47b39;
+  --reserved: #eef2f4;
 
   --field-text: #1e2a31;
   --field-meta: #4e5b63;
@@ -44,7 +43,7 @@
 
   --field-background: color-mix(in srgb, var(--field) 27%, var(--surface));
   --subfield-background: color-mix(in srgb, var(--subfield) 27%, var(--surface));
-  --reserved-background: color-mix(in srgb, var(--reserved) 29%, var(--surface));
+  --reserved-background: var(--reserved);
 
   width: 100%;
   min-width: 0;
@@ -76,14 +75,13 @@
     --container-background: #26333b;
     --container-border: #53636e;
     --container-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-    --header-bg: #2b3943;
     --ruler-bg: #26343d;
     --ruler-border: #53636e;
     --cell-border: #455660;
 
     --field: #5797bb;
     --subfield: #a58ac2;
-    --reserved: #c39a55;
+    --reserved: #2b3943;
 
     --field-text: #edf4f7;
     --field-meta: #c0ccd3;
@@ -106,7 +104,7 @@
 
     --field-background: color-mix(in srgb, var(--field) 43%, var(--surface));
     --subfield-background: color-mix(in srgb, var(--subfield) 43%, var(--surface));
-    --reserved-background: color-mix(in srgb, var(--reserved) 43%, var(--surface));
+    --reserved-background: var(--reserved);
   }
 }
 
@@ -163,41 +161,6 @@
   min-width: 0;
   border: 1px solid var(--rule);
   background: var(--surface);
-}
-
-/* --------------------------------------------------
-   Compact common header
--------------------------------------------------- */
-
-.frame-visualizer .compact-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 9px 13px;
-  background: var(--header-bg);
-  border-bottom: 1px solid var(--rule);
-}
-
-.frame-visualizer .compact-header-main {
-  min-width: 0;
-}
-
-.frame-visualizer .compact-header-name {
-  font-weight: 700;
-}
-
-.frame-visualizer .compact-header-description {
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.frame-visualizer .compact-header-size {
-  flex: 0 0 auto;
-  color: var(--ink);
-  font: 700 0.8rem ui-monospace, monospace;
-  white-space: nowrap;
 }
 
 /* --------------------------------------------------
@@ -571,11 +534,6 @@
   .frame-visualizer .offsets {
     min-height: 22px;
     font-size: 9px;
-  }
-
-  .frame-visualizer .compact-header {
-    min-height: 46px;
-    padding: 7px 9px;
   }
 
   .frame-visualizer .subfield-part {
