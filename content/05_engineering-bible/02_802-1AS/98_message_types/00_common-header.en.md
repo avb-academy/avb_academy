@@ -14,6 +14,7 @@ This section describes the common header for all gPTP messages. Since it is rath
     data="protocols/8021as/common-header" 
     fig-num="1"
     title="gPTP common header"
+    clickable="true"
     ref="fig-common-header">}}
 
 ### transportSpecific
