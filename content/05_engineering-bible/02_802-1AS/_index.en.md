@@ -44,7 +44,7 @@ Synchronization means aligning their time values so that they represent the same
 
 Both are necessary to maintain a common understanding of time. If two clocks run at different frequencies, their time difference continuously changes, even if they initially show exactly the same time.
 
-## How gPTP works
+## The Main Mechanisms of gPTP
 
 The {{< global_reference ref="IEEE8021AS">}} specification defines the mechanisms required to establish and maintain a common time throughout a network. {{< tooltip "gPTP">}} is based on the Precision Time Protocol version 2 (PTPv2), defined in {{< global_reference ref="IEEE1588">}}. It specifies a PTP profile adapted to the requirements of time-sensitive applications in bridged LANs.
 
