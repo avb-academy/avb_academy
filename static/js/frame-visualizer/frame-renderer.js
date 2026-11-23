@@ -187,6 +187,7 @@ function renderCompactHeader(header, options) {
             showValues: options.showValues,
             showReferences: options.showReferences,
             clickable: options.clickable,
+            compactHeader: true,
             language: options.language
         }
     );
@@ -422,7 +423,6 @@ function renderOffsetRuler(rowStart, rowEnd, rowWidth) {
 }
 
 
-
 /**
  * Render one visible segment of a field.
  *
@@ -441,7 +441,8 @@ function renderFieldSegment(field, options) {
         showValues,
         showReferences,
         clickable,
-        language
+        language,
+        compactHeader
     } = options;
 
     const cell = document.createElement("div");
@@ -517,8 +518,12 @@ function renderFieldSegment(field, options) {
         name.textContent = field.name;
 
         if (clickable && field.id) {
+            const anchor = compactHeader
+                ? field.name.toLowerCase().replace(/\s+/g, "-")
+                : field.id.toLowerCase();
+
             name.href =
-                `${window.location.pathname}#${encodeURIComponent(field.id.toLowerCase())}`;
+                `${window.location.pathname}#${encodeURIComponent(anchor)}`;
         }
 
         cell.append(name);
@@ -588,7 +593,6 @@ function renderFieldSegment(field, options) {
 
     return cell;
 }
-
 
 /**
  * Render a field's reference information.
