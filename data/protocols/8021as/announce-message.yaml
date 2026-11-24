@@ -51,6 +51,13 @@ frame:
       reference:
         ref: ieee8021as
         clause: "10.5.3.2.3"
+      subfields:
+        - id: clockClass
+          sizeBits: 8
+        - id: clockAccuracy
+          sizeBits: 8
+        - id: offsetScaledLogVariance
+          sizeBits: 16
     - id: grandmasterPriority2
       sizeBits: 8
       reference:
@@ -84,7 +91,7 @@ frame:
           value: "0x8"
         - id: lengthField
           sizeBits: 16
-        - id: pathSequence
+        - id: pathSequence[0]
           sizeBits: 64
       reference:
         ref: ieee8021as
