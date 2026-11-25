@@ -4,7 +4,17 @@ date: 2026-11-23
 weight: 2
 ---
 
-The Ethernet Frame depicted in [Fig. 2](#fig-announce-message) shows the fields of the Announce Message. The Announce Message is used by each device to announce its capabilities to the network. This is necessary to determine the device that has the most precise clock to be the global master clock for the network. The details of the {{< tooltip "BTCA" >}} are described in the [Best Time Transmitter Clock Algorithm](../00_btca.en.md).
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="10.4.2">}}  
+{{< global_reference ref="IEEE8021AS" clause="10.5.3">}}
+{{% /notice %}}
+
+The Announce message is a general message used to distribute information about the transmitting time-aware system and the Grandmaster. It is media-independent.
+
+This information includes the clock properties used by the [Best Time Transmitter Clock Algorithm](../00_btca.en.md). Receiving systems use the advertised information to determine which device should provide the reference time for the gPTP domain as the Grandmaster.  
+Announce messages are therefore important for Grandmaster election, but their transmission time is not relevant to the timing calculations. They are not timestamped.
+
+The Ethernet Frame depicted in [Fig. 2](#fig-announce-message) shows the fields of the Announce Message.
 
 {{< frame-visualizer
     data="protocols/8021as/announce-message"

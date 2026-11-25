@@ -64,21 +64,6 @@ These corrections ensure that the timestamps represent the time at which the mes
 
 The timestamp measurement plane is located below MAC operations such as retransmission and queuing. This prevents variations introduced by these operations from affecting the timestamps used by gPTP.
 
-## Announce Messages
-
-{{% notice info %}}
-{{< global_reference ref="IEEE8021AS" clause="10.4.2">}}  
-{{< global_reference ref="IEEE8021AS" clause="10.5.3">}}
-{{% /notice %}}
-
-The Announce message is a general message used to distribute information about the transmitting time-aware system and the Grandmaster.
-
-This information includes the clock properties used by the Best Time Transmitter Clock Algorithm (BTCA). Receiving systems use the advertised information to determine which device should provide the reference time for the gPTP domain.
-
-Announce messages are therefore important for Grandmaster election, but their transmission time is not relevant to the timing calculations. They are not timestamped.
-
-The details for the BTCA are described here: [Best Time Transmitter Clock Algorithm](../00_btca.en.md). A detailed description of the fields of the Announce Message can be found in the [Announce Message](01_announce-message.en.md) section.
-
 ## Signaling Messages
 
 {{% notice info %}}
