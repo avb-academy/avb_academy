@@ -64,6 +64,20 @@ These corrections ensure that the timestamps represent the time at which the mes
 
 The timestamp measurement plane is located below MAC operations such as retransmission and queuing. This prevents variations introduced by these operations from affecting the timestamps used by gPTP.
 
+## Type-Length-Value (TLV) Structure
+
+{{% notice info %}}
+{{< global_reference ref="IEEE1588" clause="14.3">}}
+{{% /notice %}}
+
+A Type-Length-Value (TLV) is a data structure used to carry information in a flexible, extensible format. It consists of three fields:
+
+- tlvType: Identifies the type of TLV and determines how its contents are interpreted.
+- lengthField: Specifies the length of the value field in octets.
+- value: Contains the information carried by the TLV.
+
+The Signaling Message defined by IEEE 1588 transports one or more TLVs. This allows different types of information to be carried without changing the common message header.
+
 ## Sync and Follow_Up Messages
 
 ### Sync
