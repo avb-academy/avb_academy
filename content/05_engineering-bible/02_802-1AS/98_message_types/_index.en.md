@@ -37,17 +37,31 @@ The following table provides an overview of the message types used by gPTP, thei
 {{< global_reference ref="IEEE8021AS" clause="11.3.9">}}
 {{% /notice %}}
 
-An event message is timestamped at the point where it crosses the reference plane between the port of a time-aware system and the network medium.
+All Event messages are timestamped both when transmitted (egress) and when received (ingress). These timestamps are measured relative to the local clock of the time-aware system.
 
-For an outgoing message, this is the egress timestamp. For an incoming message, it is the ingress timestamp.
+The timestamp represents the time at which the message timestamp point crosses the reference plane. The reference plane marks the boundary between the time-aware system and the network medium. It provides a common reference for measuring transmission and reception times, independent of the internal implementation of the time-aware system.
 
-The timestamp point is precisely defined by the standard: it is the beginning of the first symbol following the Start Frame Delimiter (SFD).
+For full-duplex Ethernet links, the message timestamp point is the beginning of the first symbol following the Start Frame Delimiter (SFD).
 
-This is important because timestamps taken at different points in the transmission path would include different amounts of delay. IEEE 802.1AS therefore defines the reference plane and requires the relevant ingress and egress latencies to be accounted for.
+In practice, the timestamp may be measured at a different location within the system, called the timestamp measurement plane. The time difference between the timestamp measurement plane and the reference plane is accounted for by applying a latency correction. The egress and ingress measurement planes can have different offsets, so separate latency corrections are used.
 
-In practice, the timestamping mechanism needs to provide sufficiently accurate measurements at the MAC/PHY interface. The timestamps are based on the local clock of the time-aware system.
+The corrected timestamps are calculated as follows:
 
-General messages do not require timestamping. Their transmission and reception times are not used directly in the synchronization or propagation delay calculations.
+{{< math >}}
+\text{egressTimestamp} =
+\text{egressMeasuredTimestamp} + \text{egressLatency}
+{{< /math >}}
+
+{{< math >}}
+\text{ingressTimestamp} =
+\text{ingressMeasuredTimestamp} - \text{ingressLatency}
+{{< /math >}}
+
+{{< figure src="/images/gPTP-timestamp-reference-plane.drawio.svg" alt="Definition of message timestamp point, reference plane, timestamp measurement plane and latency constants" fig-num="1" title="Definition of message timestamp point, reference plane, timestamp measurement plane and latency constants" id="fig-gptp-timestamp-reference-plane">}}
+
+These corrections ensure that the timestamps represent the time at which the message timestamp point crossed the reference plane, rather than the time at which it was detected at the timestamp measurement plane.
+
+The timestamp measurement plane is located below MAC operations such as retransmission and queuing. This prevents variations introduced by these operations from affecting the timestamps used by gPTP.
 
 ## Common Header
 {{% notice info %}}
