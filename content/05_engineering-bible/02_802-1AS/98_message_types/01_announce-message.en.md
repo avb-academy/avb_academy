@@ -24,9 +24,10 @@ The Ethernet Frame depicted in [Fig. 2](#fig-announce-message) shows the fields 
     id="fig-announce-message"
 >}}
 
-## gPTP Common Header
+## Media-independent Common Header
+For brevity, the common header is described in the [Common Header](00_media-independent-common-header.en.md) section.
 
-For brevity, the common header is described in the [Common Header](00_common-header.en.md) section.
+Please note that the control field is set to `0x5`.
 
 [Show Frame](#fig-announce-message)
 

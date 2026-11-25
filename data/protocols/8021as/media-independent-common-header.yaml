@@ -6,7 +6,7 @@ presentation:
     showOffsets: true
     showFieldNames: true
     showFieldSizes: true
-    showValues: true
+    showValues: false
     showReferences: true
 
 protocol:
@@ -78,7 +78,6 @@ frame:
 
     - id: correctionField
       sizeBits: 64
-      value: "0x0"
       reference:
         ref: ieee8021as
         clause: "10.5.2.2.7"

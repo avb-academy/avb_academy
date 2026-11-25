@@ -1,5 +1,5 @@
 ---
-title: "Common Header"
+title: "Media-independent Common Header"
 date: 2026-11-23
 weight: 1
 ---
@@ -8,14 +8,14 @@ weight: 1
 {{< global_reference ref="IEEE8021AS" clause="10.5.2">}}
 {{% /notice %}}
 
-This section describes the common header for all gPTP messages. Since it is rather large, it is described separately. This increases readability in the other sections. Keep in mind that this is not a standalone frame but part of the [Announce](01_announce-message.en.md) and [Signaling](02_signaling-message.en.md) messages. The Frame is shown in [Fig.1](#fig-common-header) and the fields of the frame are described in the following.
+This section describes the media-independent common header used by [Announce messages](01_announce-message.en.md) and [Signaling messages](01_announce-message.en.md). Since it is rather large, it is described separately. This increases readability in the other sections. Keep in mind that this is not a standalone frame but part of the [Announce](01_announce-message.en.md) and [Signaling](02_signaling-message.en.md) messages. The Frame is shown in [Fig.1](#fig-media-independent-common-header) and the fields of the frame are described in the following.
 
 {{< frame-visualizer 
-    data="protocols/8021as/common-header" 
+    data="protocols/8021as/media-independent-common-header" 
     fig-num="1"
-    title="gPTP common header"
+    title="Media-independent common header"
     clickable="true"
-    ref="fig-common-header">}}
+    ref="fig-media-independent-common-header">}}
 
 ### transportSpecific
 
@@ -25,7 +25,7 @@ This section describes the common header for all gPTP messages. Since it is rath
 
 Value hardcoded to `0x1`.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## messageType
 
@@ -49,7 +49,7 @@ IEEE 802.1AS defines media-independent message types for Announce and Signaling 
 | Follow_Up             | General       | 0x8   |
 | Pedlay_Resp_Follow_Up | General       | 0xA   |
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## versionPTP
 {{% notice info%}}
@@ -58,7 +58,7 @@ IEEE 802.1AS defines media-independent message types for Announce and Signaling 
 
 Indicates the version number of the IEEE 1588 standard used in the respective profile. Is hardcoded to `0x2`.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## messageLength
 {{% notice info%}}
@@ -67,7 +67,7 @@ Indicates the version number of the IEEE 1588 standard used in the respective pr
 
 The total length of the PTP message in octets, starting with the first octet of the PTP header and including the last octet of the message. If the message contains TLVs, their octets are included in the length.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## domainNumber
 {{% notice info%}}
@@ -77,7 +77,7 @@ The total length of the PTP message in octets, starting with the first octet of 
 
 Identifies the gPTP domain to which the message belongs. IEEE 802.1AS-2011 defines a single gPTP domain with the domain number set to `0x00`. Therefore, this field is fixed to `0x00` in this version of the specification.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## flags
 {{% notice info%}}
@@ -96,7 +96,7 @@ The flags field contains information about the time and frequency traceability a
 | 5         | Announce      | frequencyTraceable    | Indicates whether the frequency used to maintain the distributed time can be traced back to a primary frequency reference.                                            |
 | 6 to 15   | Reserved      | -                     | 0                                                                                                                                                                     |
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## correctionField
 {{% notice info%}}
@@ -105,7 +105,7 @@ The flags field contains information about the time and frequency traceability a
 
 Set to `0x0000000000000000` by the media-independent part of IEEE 802.1AS. The media-dependent specifications may define a different value for this field.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## sourcePortIdentity
 {{% notice info%}}
@@ -118,7 +118,7 @@ Identifies the port that transmitted the PTP message. The sourcePortIdentity con
 - clockIdentity: Identifies the time-aware system, as described in the [ClockIdentity](../99_time-aware-system-attributes.en.md#clockidentity) section.
 - portNumber: Identifies the transmitting port within the time-aware system. Port numbering starts at 1.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## sequenceId
 {{% notice info%}}
@@ -128,7 +128,7 @@ Identifies the port that transmitted the PTP message. The sourcePortIdentity con
 
 Each port maintains a separate sequence number for Announce and Signaling messages. The sequenceId is incremented by one for each subsequent message of the same type transmitted by that port. When the maximum value of `0xFFFF` is reached, the sequenceId rolls over to `0x0000`.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## control
 {{% notice info%}}
@@ -144,7 +144,7 @@ The value of the control field depends on the message type, as specified in the 
 | Follow_Up | 0x2 |
 | Announce, Pdelay_Req, Pdelay_Resp, Pdelay_Resp_Follow_up | 0x5 |
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)
 
 ## logMessageInterval
 {{% notice info%}}
@@ -175,4 +175,4 @@ For an interval of 1 second, this gives:
 
 Therefore, the value of `logMessageInterval` is `0`, which is encoded as `0x00` in the message.
 
-[Show Frame](#fig-common-header)
+[Show Frame](#fig-media-independent-common-header)

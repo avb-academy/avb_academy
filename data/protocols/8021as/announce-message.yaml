@@ -17,7 +17,7 @@ frame:
     compactHeader: true
   fields:
     - id: header
-      name: gPTP Common Header
+      name: Media-independent Common Header
       sizeBits: 272
       type: field
       reference:
