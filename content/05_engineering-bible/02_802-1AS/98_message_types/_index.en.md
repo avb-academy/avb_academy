@@ -4,34 +4,31 @@ date: 2026-03-21
 weight: 98
 ---
 
-IEEE 802.1AS defines two message types that are exchanged between time-aware systems to establish and maintain synchronization. Although all these messages belong to the Precision Time Protocol (PTP), they serve different purposes and are not all treated in the same way.
+The {{< global_reference ref="IEEE8021AS">}} specification defines the message formats and procedures used by gPTP to establish and maintain synchronization between time-aware systems. It distinguishes between media-independent and media-dependent message definitions. Media-independent definitions describe message formats and information that are common across different network media. Media-dependent definitions specify the messages and procedures required for a particular network medium.
 
-One important distinction is whether a message is an event message or a general message. This distinction determines whether the protocol timestamps the message when it is transmitted and received.
+The media-dependent definitions are made for full-duplex point-to-point links, IEEE 802.11 (WLAN) links, and {{< tooltip "EPON">}} links.
+
+A separate distinction classifies gPTP messages as either Event messages or General messages. This classification determines whether a message is timestamped when it is transmitted and received.
 
 ## Event and General Messages
 
 {{% notice info %}}
-{{< global_reference ref="IEEE8021AS" clause="11.3.2">}}
+{{< global_reference ref="IEEE8021AS" clause="10.4.2">}}
 {{% /notice %}}
 
-IEEE 802.1AS divides PTP messages into two classes:
+The 802.1AS specification distinguishes between Event messages and General messages. Event messages are timestamped (see [Timestamping Event Messages](#timestamping-event-messages)) when transmitted and received, while General messages are not timestamped.
 
-- Event messages: timestamped when they cross the reference plane of a time-aware system. Both {{< tooltip "ingress" >}} and {{< tooltip "egress" >}} timestamps are relevant to the protocol.
-- General messages: not timestamped. They carry information associated with event messages or provide information and control functions that do not require timestamping.
+The following table provides an overview of the message types used by gPTP, their message class, and their media dependence. The media-dependent message definitions listed here apply to full-duplex, point-to-point links, which are commonly used in Ethernet-based gPTP networks.
 
-This distinction is important because the accuracy of time synchronization and propagation delay measurement depends on knowing precisely when certain messages cross the network interface. Other messages only carry information derived from those measurements or provide information needed to operate the protocol.
-
-The following table gives an overview of the message types defined by IEEE 802.1AS.
-
-| Message Type          | Message Class     | Purpose   |
-|---                    |---                |---        |
-| Sync                  | Event             | Distributes synchronization events from the Grandmaster through the network. |
-| Follow_Up             | General           | Carries the precise timestamp associated with the preceding Sync message. |
-| Pdelay_Req            | Event             | Initiates a peer delay measurement on a link. |
-| Pdelay_Resp           | Event             | Responds to a Pdelay_Req and provides the timestamp of its reception. |
-| Pdelay_Resp_Follow_Up | General           | Provides the precise timestamp associated with the transmission of the Pdelay_Resp. |
-| Announce              | General           | Advertises clock properties and information used by the {{< tooltip "BTCA" >}}. |
-| Signaling             | General           | Exchanges requests and control information between neighboring time-aware systems. |
+| Message Type | Message Class | Media dependence | Purpose |
+|---|---|---|---|
+| [Announce](01_announce-message.en.md) | General | Media-independent | Advertises clock properties and information used by the [Best TimeTransmitter Clock Algorithm](../00_btca.en.md). |
+| [Signaling](02_signaling-message.en.md) | General | Media-independent | Exchanges requests and control information between neighboring time-aware systems. |
+| Sync | Event | Media-dependent | Distributes synchronization events from the Grandmaster through the network. |
+| Follow_Up | General | Media-dependent | Carries the precise timestamp associated with the preceding Sync message. |
+| Pdelay_Req | Event | Media-dependent | Initiates a peer delay measurement on a link. |
+| Pdelay_Resp | Event | Media-dependent | Responds to a Pdelay_Req and carries the timestamp of its reception. |
+| Pdelay_Resp_Follow_Up | General | Media-dependent | Provides the precise timestamp associated with the transmission of the Pdelay_Resp. |
 
 ## Timestamping Event Messages
 
