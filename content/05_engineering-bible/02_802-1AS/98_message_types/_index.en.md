@@ -24,7 +24,7 @@ The following table provides an overview of the message types used by gPTP, thei
 |---|---|---|---|
 | [Common Header](00_common-header.en.md) | - | Media-independent | Common header for all gPTP messages |
 | [Announce](01_announce-message.en.md) | General | Media-independent | Advertises clock properties and information used by the [Best TimeTransmitter Clock Algorithm](../00_btca.en.md). |
-| [Signaling](02_signaling-message.en.md) | General | Media-independent | Exchanges requests and control information between neighboring time-aware systems. |
+| [Signaling](02_signaling-message.en.md) | General | Media-independent | Carries a Message Interval Request {{< tooltip "TLV" >}}, allowing a time-aware system to request changes to the transmission intervals of selected gPTP messages sent by the port at the other end of the link. |
 | Sync | Event | Media-dependent | Distributes synchronization events from the Grandmaster through the network. |
 | Follow_Up | General | Media-dependent | Carries the precise timestamp associated with the preceding Sync message. |
 | Pdelay_Req | Event | Media-dependent | Initiates a peer delay measurement on a link. |
@@ -63,26 +63,6 @@ The corrected timestamps are calculated as follows:
 These corrections ensure that the timestamps represent the time at which the message timestamp point crossed the reference plane, rather than the time at which it was detected at the timestamp measurement plane.
 
 The timestamp measurement plane is located below MAC operations such as retransmission and queuing. This prevents variations introduced by these operations from affecting the timestamps used by gPTP.
-
-## Signaling Messages
-
-{{% notice info %}}
-{{< global_reference ref="IEEE8021AS" clause="10.4.2">}}  
-{{< global_reference ref="IEEE8021AS" clause="10.5.4">}}  
-{{< global_reference ref="IEEE8021AS" clause="10.5.4.3">}}
-{{% /notice %}}
-
-Signaling messages are general messages used to exchange requests and control information between neighboring time-aware systems.
-
-They carry information in the form of Type-Length-Value (TLV) structures. IEEE 802.1AS defines a Message Interval Request TLV that allows a system to request changes to the intervals at which its neighbor transmits certain messages.
-
-For example, a system can request a different interval for:
-
-- Sync messages
-- Pdelay_Req messages
-- Announce messages
-
-The Signaling message itself is not timestamped. Its purpose is to communicate a request, not to provide a timing event used in the synchronization calculations.
 
 ## Sync and Follow_Up Messages
 

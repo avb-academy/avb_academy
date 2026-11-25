@@ -4,9 +4,19 @@ date: 2026-11-23
 weight: 3
 ---
 
+{{% notice info %}}
+{{< global_reference ref="IEEE8021AS" clause="10.4.2">}}  
+{{< global_reference ref="IEEE8021AS" clause="10.5.4">}}  
+{{< global_reference ref="IEEE8021AS" clause="10.5.4.3">}}
+{{% /notice %}}
+
 TODO: Add Pdelay References
 
-The Signaling Message is used by time-aware systems to communicate requests to other time-aware systems. The Signaling Message is used by time-aware systems to communicate requests to other time-aware systems. It carries a Message Interval Request {{< tooltip "TLV">}}, which allows a time-aware system to request changes to the transmission intervals of specific gPTP messages sent by the port at the other end of the link. The frame is shown in [Fig. 3](#fig-signaling-message).
+The media-independent Signaling Message carries a Message Interval Request {{< tooltip "TLV">}}. It allows a time-aware system to request changes to the transmission intervals of specific gPTP messages sent by the port at the other end of the link.
+
+The requested intervals apply to Sync, Pdelay_Req, and Announce messages. The receiving port uses the request to adjust its transmission behavior accordingly.
+
+The Signaling Message is a General message and is therefore not timestamped. The frame format is shown in [Fig. 3](#fig-signaling-message).
 
 {{< frame-visualizer
     data="protocols/8021as/signaling-message"
