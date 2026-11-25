@@ -22,6 +22,7 @@ The following table provides an overview of the message types used by gPTP, thei
 
 | Message Type | Message Class | Media dependence | Purpose |
 |---|---|---|---|
+| [Common Header](00_common-header.en.md) | - | Media-independent | Common header for all gPTP messages |
 | [Announce](01_announce-message.en.md) | General | Media-independent | Advertises clock properties and information used by the [Best TimeTransmitter Clock Algorithm](../00_btca.en.md). |
 | [Signaling](02_signaling-message.en.md) | General | Media-independent | Exchanges requests and control information between neighboring time-aware systems. |
 | Sync | Event | Media-dependent | Distributes synchronization events from the Grandmaster through the network. |
@@ -62,13 +63,6 @@ The corrected timestamps are calculated as follows:
 These corrections ensure that the timestamps represent the time at which the message timestamp point crossed the reference plane, rather than the time at which it was detected at the timestamp measurement plane.
 
 The timestamp measurement plane is located below MAC operations such as retransmission and queuing. This prevents variations introduced by these operations from affecting the timestamps used by gPTP.
-
-## Common Header
-{{% notice info %}}
-{{< global_reference ref="IEEE8021AS" clause="10.5.2.1">}}  
-{{% /notice %}}
-
-All gPTP messages have a common header which is described in detail in the [Common Header](00_common-header.en.md) section.
 
 ## Announce Messages
 
