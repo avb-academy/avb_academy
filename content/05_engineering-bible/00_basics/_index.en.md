@@ -63,7 +63,7 @@ An Ethernet frame with the relevant layer 2 fields is shown in [Fig. 2](#fig-eth
 Before looking into the individual fields, it is important to understand that the Ethernet frame defines how data is structured on the wire. Each field has a fixed position and size, allowing all devices in the network to interpret the frame correctly.  
 Note that the Ethernet frame shown here focuses on the layer 2 payload structure. Lower-level fields such as the preamble and start frame delimiter (SFD), which are used for synchronization on the physical layer, are omitted for clarity.
 
-{{< frame-visualizer data="protocols/ethernet/ethernet-frame" >}}
+{{< frame-visualizer data="protocols/ethernet/ethernet-frame" clickable="true">}}
 
 In Milan-AVB networks, Ethernet frames are used to transport both control information and time-sensitive media streams. The correct interpretation of these fields is essential for interoperability between devices.
 
