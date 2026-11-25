@@ -27,8 +27,13 @@ frame:
       sizeBits: 80
       reference:
         ref: ieee8021as
-        value: "0xFF"
+        value: "0xFFFFFFFFFFFFFFFFFFFF"
         clause: "10.5.4.2.1"
+      subfields:
+        - id: clockIdentity
+          sizeBits: 64
+        - id: portNumber
+          sizeBits: 16
     - id: messageIntervalRequestTLV
       name: message interval request TLV
       sizeBits: 128
