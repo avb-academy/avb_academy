@@ -1,0 +1,29 @@
+presentation:
+  display:
+    showOffsets: true
+    showFieldNames: true
+    showFieldSizes: true
+    showValues: false
+    showReferences: true
+
+protocol:
+  id: ieee-8021as-2011-gptp-sync-message
+  name: gPTP Sync Message
+  ref: ieee8021as
+  clause: "11.4.3"
+
+frame:
+  layout:
+    rowWidthBits: 64
+    compactHeader: false
+    commonHeader: protocols/8021as/media-independent-common-header
+
+  fields:
+    - id: reserved1
+      name: reserved
+      sizeBits: 80
+      type: reserved
+      value: "0"
+      reference:
+        ref: ieee8021as
+        clause: "11.4.3"

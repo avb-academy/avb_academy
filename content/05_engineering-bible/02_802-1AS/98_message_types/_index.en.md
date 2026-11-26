@@ -26,7 +26,7 @@ The following table provides an overview of the message types used by gPTP, thei
 | [Media-dependent Common Header](03_media-dependent-common-header.md)          | -             | Media-dependent   | Header for all media-dependent gPTP messages |
 | [Announce](01_announce-message.en.md) | General | Media-independent | Advertises clock properties and information used by the [Best TimeTransmitter Clock Algorithm](../00_btca.en.md). |
 | [Signaling](02_signaling-message.en.md) | General | Media-independent | Carries a Message Interval Request {{< tooltip "TLV" >}}, allowing a time-aware system to request changes to the transmission intervals of selected gPTP messages sent by the port at the other end of the link. |
-| Sync | Event | Media-dependent | Distributes synchronization events from the Grandmaster through the network. |
+| [Sync](04_sync-message.en.md) | Event | Media-dependent | Distributes synchronization events from the Grandmaster through the network. |
 | Follow_Up | General | Media-dependent | Carries the precise timestamp associated with the preceding Sync message. |
 | Pdelay_Req | Event | Media-dependent | Initiates a peer delay measurement on a link. |
 | Pdelay_Resp | Event | Media-dependent | Responds to a Pdelay_Req and carries the timestamp of its reception. |
@@ -80,19 +80,6 @@ A Type-Length-Value (TLV) is a data structure used to carry information in a fle
 The Signaling Message defined by IEEE 1588 transports one or more TLVs. This allows different types of information to be carried without changing the common message header.
 
 ## Sync and Follow_Up Messages
-
-### Sync
-
-{{% notice info %}}
-{{< global_reference ref="IEEE8021AS" clause="11.3.2.1">}}  
-{{< global_reference ref="IEEE8021AS" clause="11.4.3">}}
-{{% /notice %}}
-
-The Sync message is an event message used to distribute synchronization events from the Grandmaster through the network.
-
-It is timestamped when transmitted and received by time-aware systems. These timestamps allow each system to determine when the synchronization event crossed its port.
-
-However, the Sync message does not itself carry the precise timestamp of its transmission by the Grandmaster. Instead, this information is provided in a separate Follow_Up message.
 
 ### Follow_Up
 

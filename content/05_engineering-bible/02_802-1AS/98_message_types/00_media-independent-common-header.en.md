@@ -132,17 +132,10 @@ Each port maintains a separate sequence number for Announce and Signaling messag
 
 ## control
 {{% notice info%}}
-{{< global_reference ref="IEEE8021AS" clause="10.5.2.2.10">}}  
-{{< global_reference ref="IEEE8021AS" clause="11.4.2.7">}}, Table 11-7
+{{< global_reference ref="IEEE8021AS" clause="10.5.2.2.10">}}
 {{% /notice %}}
 
-The value of the control field depends on the message type, as specified in the following table. The value for Announce messages is defined by the media-independent part of IEEE 802.1AS. The values for all other messages are defined by the media-dependent part. For clarity, only the values for full-duplex, point-to-point links are shown here.
-
-| Message Type | Value |
-|-|-|
-| Sync | 0x0|
-| Follow_Up | 0x2 |
-| Announce, Pdelay_Req, Pdelay_Resp, Pdelay_Resp_Follow_up | 0x5 |
+The value of the control field depends on the message type, as specified in the following table. For the media independent `Announce` and `Signaling` messages, this field is set to `0x5`.
 
 [Show Frame](#fig-media-independent-common-header)
 

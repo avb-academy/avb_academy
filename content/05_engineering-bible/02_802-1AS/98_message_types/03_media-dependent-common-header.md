@@ -35,17 +35,17 @@ See [Media-independent Common Header :: transportSpecific](00_common-header.en.m
 {{< global_reference ref="IEEE8021AS" clause="11.4.2.1">}}
 {{% /notice %}}
 
-TODO: Link to sync message
+TODO: Link message pages
 
 The media-dependent message types are used for [Synchronsiation]() and [Propagation Delay Measurement](../01_propagation-delay-measurement.en.md). The corresponding `messageType` values are listed in the following table.
 
-| Message type          | Message class | Value |
-|-                      |-              |-      |
-| Sync                  | Event         | 0x0   |
-| Pdelay_Req            | Event         | 0x2   |
-| Pdelay_Resp           | Event         | 0x3   |
-| Follow_Up             | General       | 0x8   |
-| Pdelay_Resp_Follow_Up | General       | 0xA   |
+| Message type                      | Message class | Value |
+|-                                  |-              |-      |
+| [Sync](04_sync-message.en.md)     | Event         | 0x0   |
+| Pdelay_Req                        | Event         | 0x2   |
+| Pdelay_Resp                       | Event         | 0x3   |
+| Follow_Up                         | General       | 0x8   |
+| Pdelay_Resp_Follow_Up             | General       | 0xA   |
 
 [Show Frame](#fig-media-dependent-common-header)
 
@@ -129,8 +129,17 @@ When the maximum value of `0xFFFF` is reached, the sequenceId rolls over to `0x0
 [Show Frame](#fig-media-dependent-common-header)
 
 ## control
+{{% notice info%}}
+{{< global_reference ref="IEEE8021AS" clause="11.4.2.7">}}, Table 11-7
+{{% /notice %}}
 
-See [Media-independent Common Header :: control](00_media-independent-common-header.en.md#control)
+The field value depends on the message type. The media dependent message types are shown in the following table:
+
+| Message Type | Value |
+|-|-|
+| Sync | 0x00|
+| Follow_Up | 0x02 |
+| Announce, Pdelay_Req, Pdelay_Resp, Pdelay_Resp_Follow_up | 0x05 |
 
 [Show Frame](#fig-media-dependent-common-header)
 
