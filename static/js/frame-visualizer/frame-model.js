@@ -110,9 +110,67 @@ function prepareSubfields(field) {
     field.subfieldsSizeBits = offset;
 }
 
+/**
+ * Prepare a list of top-level fields.
+ *
+ * Field offsets are calculated sequentially, starting at startOffset.
+ * An optional ID prefix can be used to prevent collisions between
+ * fields originating from different definitions.
+ */
+function prepareFieldList(
+    sources,
+    startOffset,
+    fieldIds,
+    idPrefix = ""
+) {
+    let offset = startOffset;
+
+    const fields = sources.map((source, index) => {
+        if (!source?.id) {
+            throw new Error(
+                `Field ${index + 1} needs an id`
+            );
+        }
+
+        const id = `${idPrefix}${source.id}`;
+
+        if (fieldIds.has(id)) {
+            throw new Error(
+                `Duplicate field id: ${id}`
+            );
+        }
+
+        fieldIds.add(id);
+
+        const field = {
+            ...source,
+            id,
+            name: source.name || source.id,
+            type: source.type || "field",
+            offsetBits: offset
+        };
+
+        field.sizeBits = sizeOf(field);
+
+        prepareSubfields(field);
+
+        offset += field.sizeBits;
+
+        return field;
+    });
+
+    return {
+        fields,
+        endOffset: offset
+    };
+}
+
 
 /**
  * Validate and prepare the complete frame definition.
+ *
+ * An optional common-header definition is prepended to the
+ * message-specific fields before offsets and sizes are calculated.
  *
  * The returned object contains all calculated offsets and sizes.
  */
@@ -135,52 +193,119 @@ export function prepareFrame(data) {
         );
     }
 
-    let offset = 0;
-    const fieldIds = new Set();
-
-    const fields = data.frame.fields.map((source, index) => {
-        if (!source?.id) {
-            throw new Error(
-                `Field ${index + 1} needs an id`
-            );
-        }
-
-        if (fieldIds.has(source.id)) {
-            throw new Error(
-                `Duplicate field id: ${source.id}`
-            );
-        }
-
-        fieldIds.add(source.id);
-
-        const field = {
-            ...source,
-            name: source.name || source.id,
-            type: source.type || "field",
-            offsetBits: offset
-        };
-
-        field.sizeBits = sizeOf(field);
-
-        prepareSubfields(field);
-
-        offset += field.sizeBits;
-
-        return field;
-    });
-
     const compactHeader =
         data.frame.layout.compactHeader === true;
 
-    const header = compactHeader ? fields[0] : null;
+    const commonHeaderDefinition =
+        data.commonHeaderDefinition || null;
 
-    if (
-        compactHeader &&
-        header?.id !== "header"
-    ) {
+    if (commonHeaderDefinition && compactHeader) {
         throw new Error(
-            "With compactHeader enabled, the first field must have id: header"
+            "commonHeader requires compactHeader to be disabled"
         );
+    }
+
+    const fieldIds = new Set();
+
+    let fields = [];
+    let offset = 0;
+
+    if (commonHeaderDefinition) {
+        const headerSources =
+            commonHeaderDefinition.frame?.fields;
+
+        if (
+            !Array.isArray(headerSources) ||
+            headerSources.length === 0
+        ) {
+            throw new Error(
+                "Common header definition must contain frame.fields"
+            );
+        }
+
+        /*
+         * Preserve the original field IDs wherever possible.
+         *
+         * If a common-header field ID also exists in the
+         * message-specific definition, prefix only that ID
+         * with "commonHeader." to avoid a collision.
+         */
+        const bodyFieldIds = new Set(
+            data.frame.fields.map(field => field?.id)
+        );
+
+        const preparedHeaderSources = headerSources.map(source => {
+            if (bodyFieldIds.has(source?.id)) {
+                return {
+                    ...source,
+                    id: `commonHeader.${source.id}`
+                };
+            }
+
+            return source;
+        });
+
+        const preparedHeader = prepareFieldList(
+            preparedHeaderSources,
+            0,
+            fieldIds
+        );
+
+        const preparedBody = prepareFieldList(
+            data.frame.fields,
+            preparedHeader.endOffset,
+            fieldIds
+        );
+
+        fields = [
+            ...preparedHeader.fields,
+            ...preparedBody.fields
+        ];
+
+        offset = preparedBody.endOffset;
+    } else if (compactHeader) {
+        /*
+         * Backward compatibility with the previous format,
+         * where the complete common header was represented
+         * by one composite field with id "header".
+         */
+        const firstField = data.frame.fields[0];
+
+        if (firstField?.id !== "header") {
+            throw new Error(
+                "With compactHeader enabled, the first field must have id: header"
+            );
+        }
+
+        const preparedHeader = prepareFieldList(
+            [firstField],
+            0,
+            fieldIds
+        );
+
+        const headerField = preparedHeader.fields[0];
+
+        const preparedBody = prepareFieldList(
+            data.frame.fields.slice(1),
+            headerField.sizeBits,
+            fieldIds
+        );
+
+        fields = [
+            headerField,
+            ...preparedBody.fields
+        ];
+
+        offset = preparedBody.endOffset;
+    } else {
+        const preparedFields = prepareFieldList(
+            data.frame.fields,
+            0,
+            fieldIds
+        );
+
+        fields = preparedFields.fields;
+        offset = preparedFields.endOffset;
     }
 
     // Identify repeated fields and calculate their illustrative
@@ -207,7 +332,12 @@ export function prepareFrame(data) {
         fields,
         totalBits: offset,
         compactHeader,
-        header,
+        header: compactHeader && !commonHeaderDefinition
+            ? {
+                sizeBits: fields[0].sizeBits,
+                fields: [fields[0]]
+            }
+            : null,
         extensions,
         visualEnd
     };

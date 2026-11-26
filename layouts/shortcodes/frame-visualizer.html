@@ -1,4 +1,3 @@
-
 {{- $dataPath := .Get "data" -}}
 
 {{- if not $dataPath -}}
@@ -50,10 +49,34 @@
     {{- end -}}
 {{- end -}}
 
+{{/* Resolve an optional common-header definition */}}
+{{- $commonHeaderDefinition := false -}}
+{{- $commonHeaderPath := $definition.frame.layout.commonHeader -}}
+
+{{- with $commonHeaderPath -}}
+    {{- $headerParts := split . "/" -}}
+    {{- $headerDefinition := site.Data -}}
+
+    {{- range $headerParts -}}
+        {{- $headerDefinition = index $headerDefinition . -}}
+    {{- end -}}
+
+    {{- if not $headerDefinition -}}
+        {{- errorf "frame-visualizer: common header definition not found: data/%s.yaml" $commonHeaderPath -}}
+    {{- end -}}
+
+    {{- if not $headerDefinition.frame.fields -}}
+        {{- errorf "frame-visualizer: common header definition has no frame.fields: data/%s.yaml" $commonHeaderPath -}}
+    {{- end -}}
+
+    {{- $commonHeaderDefinition = $headerDefinition -}}
+{{- end -}}
+
 {{- $visualizerData := merge $definition (dict
     "globalReference" $referenceData
     "clickable" $clickable
     "highlightFields" $highlightFields
+    "commonHeaderDefinition" $commonHeaderDefinition
 ) -}}
 
 {{/* Keep the visualizer ID independent of the figure ID */}}

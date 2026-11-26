@@ -15,14 +15,14 @@ export function renderFrame(data, preparedFrame, root) {
 
     const clickable = data.clickable === true;
 
+    const language =
+        document.documentElement.lang === "de" ? "de" : "en";
+
     const highlightFields = new Set(
         Array.isArray(data.highlightFields)
             ? data.highlightFields
             : []
     );
-
-    const language =
-        document.documentElement.lang === "de" ? "de" : "en";
 
     applyColors(colors, root);
 
@@ -34,8 +34,8 @@ export function renderFrame(data, preparedFrame, root) {
         showValues,
         showReferences,
         clickable,
-        highlightFields,
-        language
+        language,
+        highlightFields
     });
 
     renderProtocolReference(data, root);
@@ -144,12 +144,10 @@ function renderSummary(frame, root) {
 }
 
 /**
- * Render the gPTP Common Header as a regular frame field.
+ * Render the common header as a compact frame section.
  *
- * The header remains part of the frame and uses the same
- * field rendering and styling as all other fields.
- *
- * Its byte ruler is condensed to show the first two bytes,
+ * Each field in the common header is rendered individually.
+ * The byte ruler remains condensed to show the first two bytes,
  * an ellipsis and the final byte.
  */
 function renderCompactHeader(header, options) {
@@ -158,7 +156,7 @@ function renderCompactHeader(header, options) {
     row.className = "frame-row compact-header-row";
     row.setAttribute(
         "aria-label",
-        `Common Header, bits 0–${header.sizeBits - 1}`
+        `${header.name}, bits 0–${header.sizeBits - 1}`
     );
 
     if (options.showOffsets) {
@@ -173,26 +171,32 @@ function renderCompactHeader(header, options) {
     track.style.gridTemplateColumns =
         `repeat(${header.sizeBits}, minmax(0, 1fr))`;
 
-    const cell = renderFieldSegment(
-        header,
-        {
-            fieldStart: header.offsetBits,
-            fieldEnd: header.offsetBits + header.sizeBits,
-            segmentStart: header.offsetBits,
-            segmentEnd: header.offsetBits + header.sizeBits,
-            rowStart: 0,
-            showNames: options.showNames,
-            showSizes: options.showSizes,
-            showValues: options.showValues,
-            showReferences: options.showReferences,
-            clickable: options.clickable,
-            compactHeader: true,
-            highlightFields: options.highlightFields,
-            language: options.language
-        }
-    );
+    header.fields.forEach(field => {
+        const fieldStart = field.offsetBits;
+        const fieldEnd = fieldStart + field.sizeBits;
 
-    track.append(cell);
+        const cell = renderFieldSegment(
+            field,
+            {
+                fieldStart,
+                fieldEnd,
+                segmentStart: fieldStart,
+                segmentEnd: fieldEnd,
+                rowStart: 0,
+                showNames: options.showNames,
+                showSizes: options.showSizes,
+                showValues: options.showValues,
+                showReferences: options.showReferences,
+                clickable: options.clickable,
+                compactHeader: header.legacy,
+                language: options.language,
+                highlightFields: options.highlightFields
+            }
+        );
+
+        track.append(cell);
+    });
+
     row.append(track);
 
     return row;
@@ -267,8 +271,12 @@ function renderFrameRows(frame, options) {
         ? frame.header.sizeBits
         : 0;
 
+    const headerFieldCount = frame.compactHeader
+        ? frame.header.fields.length
+        : 0;
+
     const bodyFields = frame.compactHeader
-        ? frame.fields.slice(1)
+        ? frame.fields.slice(headerFieldCount)
         : frame.fields;
 
     const container = getElement("frame", options.root);
@@ -344,8 +352,8 @@ function renderFrameRows(frame, options) {
                     showValues: options.showValues,
                     showReferences: options.showReferences,
                     clickable: options.clickable,
-                    highlightFields: options.highlightFields,
-                    language: options.language
+                    language: options.language,
+                    highlightFields: options.highlightFields
                 }
             );
 
@@ -451,13 +459,12 @@ function renderFieldSegment(field, options) {
 
     cell.className = `field field-${field.type}`;
 
-    // Highlight fields selected by their field ID.
+    // Highlight selected fields.
     if (highlightFields?.has(field.id)) {
         cell.classList.add("field-highlighted");
     }
 
     // Mark segments that continue beyond this displayed row.
-    // The CSS replaces their right-hand border with > indicators.
     const continuesBeyondRow = segmentEnd < fieldEnd;
 
     if (continuesBeyondRow) {
