@@ -21,6 +21,7 @@ The media-dependent message formats and procedures described in this chapter are
     title="Media-dependent common header"
     clickable="true"
     id="fig-media-dependent-common-header"
+    highlight_fields="messageType,messageLength,flags,correctionField,sequenceId,control,logMessageInterval"
 >}}
 
 ## transportSpecific

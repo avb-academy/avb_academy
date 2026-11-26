@@ -44,6 +44,7 @@
   --field-background: color-mix(in srgb, var(--field) 27%, var(--surface));
   --subfield-background: color-mix(in srgb, var(--subfield) 27%, var(--surface));
   --reserved-background: var(--reserved);
+  --highlight-background: #fff1a8;
 
   width: 100%;
   min-width: 0;
@@ -106,6 +107,7 @@
     --field-background: color-mix(in srgb, var(--field) 43%, var(--surface));
     --subfield-background: color-mix(in srgb, var(--subfield) 43%, var(--surface));
     --reserved-background: var(--reserved);
+    --highlight-background: #66551f;
   }
 }
 
@@ -240,6 +242,14 @@
 
 .frame-visualizer .field-subfield {
   background: var(--subfield-background);
+}
+
+/* --------------------------------------------------
+   Highlighted fields
+-------------------------------------------------- */
+
+.frame-visualizer .field.field-highlighted {
+  background: var(--highlight-background);
 }
 
 /* --------------------------------------------------

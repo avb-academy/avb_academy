@@ -36,9 +36,24 @@
 
 {{- $clickable := eq (lower (.Get "clickable" | default "false")) "true" -}}
 
+{{- $highlightFields := slice -}}
+
+{{- with .Get "highlight_fields" -}}
+    {{- $normalized := replaceRE "[\r\n]+" "," . -}}
+
+    {{- range (split $normalized ",") -}}
+        {{- $fieldID := trim . " \t\r\n" -}}
+
+        {{- if ne $fieldID "" -}}
+            {{- $highlightFields = $highlightFields | append $fieldID -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
 {{- $visualizerData := merge $definition (dict
     "globalReference" $referenceData
     "clickable" $clickable
+    "highlightFields" $highlightFields
 ) -}}
 
 {{/* Keep the visualizer ID independent of the figure ID */}}

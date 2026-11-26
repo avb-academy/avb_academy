@@ -1,13 +1,5 @@
 "use strict";
 
-
-/**
- * Render a prepared protocol frame into the page.
- */
-/**
- * Render a prepared protocol frame into the page.
- */
-
 /**
  * Render a prepared protocol frame into the page.
  */
@@ -23,6 +15,12 @@ export function renderFrame(data, preparedFrame, root) {
 
     const clickable = data.clickable === true;
 
+    const highlightFields = new Set(
+        Array.isArray(data.highlightFields)
+            ? data.highlightFields
+            : []
+    );
+
     const language =
         document.documentElement.lang === "de" ? "de" : "en";
 
@@ -36,6 +34,7 @@ export function renderFrame(data, preparedFrame, root) {
         showValues,
         showReferences,
         clickable,
+        highlightFields,
         language
     });
 
@@ -188,6 +187,7 @@ function renderCompactHeader(header, options) {
             showReferences: options.showReferences,
             clickable: options.clickable,
             compactHeader: true,
+            highlightFields: options.highlightFields,
             language: options.language
         }
     );
@@ -344,6 +344,7 @@ function renderFrameRows(frame, options) {
                     showValues: options.showValues,
                     showReferences: options.showReferences,
                     clickable: options.clickable,
+                    highlightFields: options.highlightFields,
                     language: options.language
                 }
             );
@@ -442,12 +443,18 @@ function renderFieldSegment(field, options) {
         showReferences,
         clickable,
         language,
-        compactHeader
+        compactHeader,
+        highlightFields
     } = options;
 
     const cell = document.createElement("div");
 
     cell.className = `field field-${field.type}`;
+
+    // Highlight fields selected by their field ID.
+    if (highlightFields?.has(field.id)) {
+        cell.classList.add("field-highlighted");
+    }
 
     // Mark segments that continue beyond this displayed row.
     // The CSS replaces their right-hand border with > indicators.
