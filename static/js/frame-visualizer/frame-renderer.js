@@ -267,6 +267,19 @@ function renderCompactOffsetRuler(sizeBits) {
  * Render all rows of the frame.
  */
 function renderFrameRows(frame, options) {
+    const container = getElement("frame", options.root);
+
+    container.replaceChildren();
+
+    /*
+     * Concatenated frames use separate visual sections.
+     * All other frames continue through the original rendering path.
+     */
+    if (frame.sections) {
+        renderFrameSections(frame, options, container);
+        return;
+    }
+
     const bodyStart = frame.compactHeader
         ? frame.header.sizeBits
         : 0;
@@ -278,10 +291,6 @@ function renderFrameRows(frame, options) {
     const bodyFields = frame.compactHeader
         ? frame.fields.slice(headerFieldCount)
         : frame.fields;
-
-    const container = getElement("frame", options.root);
-
-    container.replaceChildren();
 
     if (frame.compactHeader) {
         container.append(
@@ -311,7 +320,7 @@ function renderFrameRows(frame, options) {
 
         if (options.showOffsets) {
             row.append(
-                renderOffsetRuler(rowStart, rowEnd, rowWidth)
+                renderOffsetRuler(rowStart, rowEnd, frame.rowWidth)
             );
         }
 
@@ -319,7 +328,7 @@ function renderFrameRows(frame, options) {
 
         track.className = "field-track";
         track.style.gridTemplateColumns =
-            `repeat(${rowWidth}, minmax(0, 1fr))`;
+            `repeat(${frame.rowWidth}, minmax(0, 1fr))`;
 
         bodyFields.forEach(field => {
             const fieldStart = field.offsetBits;
@@ -387,6 +396,138 @@ function renderFrameRows(frame, options) {
         row.append(track);
         container.append(row);
     }
+}
+
+
+/**
+ * Render concatenated frames as separate, enclosed sections.
+ *
+ * Each section has its own heading, offset ruler and field rows.
+ * The bit offsets remain absolute across both sections.
+ */
+function renderFrameSections(frame, options, container) {
+    frame.sections.forEach(section => {
+        // Do not render an empty message-specific section.
+        if (section.fields.length === 0) {
+            return;
+        }
+
+        const sectionElement = document.createElement("section");
+
+        sectionElement.className = "frame-section";
+        sectionElement.setAttribute(
+            "aria-label",
+            section.title
+        );
+
+        const heading = document.createElement("h3");
+
+        heading.className = "frame-section-title";
+        heading.textContent = section.title;
+
+        sectionElement.append(heading);
+
+        for (
+            let rowStart = section.startBits;
+            rowStart < section.visualEnd;
+            rowStart += frame.rowWidth
+        ) {
+            const rowEnd = Math.min(
+                rowStart + frame.rowWidth,
+                section.visualEnd
+            );
+
+            const rowWidth = rowEnd - rowStart;
+
+            const row = document.createElement("section");
+
+            row.className = "frame-row";
+            row.setAttribute(
+                "aria-label",
+                `Bits ${rowStart}–${rowEnd - 1}`
+            );
+
+            if (options.showOffsets) {
+                row.append(
+                    renderOffsetRuler(rowStart, rowEnd, frame.rowWidth)
+                );
+            }
+
+            const track = document.createElement("div");
+
+            track.className = "field-track";
+            track.style.gridTemplateColumns =
+                `repeat(${frame.rowWidth}, minmax(0, 1fr))`;
+
+            section.fields.forEach(field => {
+                const fieldStart = field.offsetBits;
+                const fieldEnd = fieldStart + field.sizeBits;
+
+                const segmentStart = Math.max(
+                    fieldStart,
+                    rowStart
+                );
+
+                const segmentEnd = Math.min(
+                    fieldEnd,
+                    rowEnd
+                );
+
+                if (segmentEnd <= segmentStart) {
+                    return;
+                }
+
+                const cell = renderFieldSegment(
+                    field,
+                    {
+                        fieldStart,
+                        fieldEnd,
+                        segmentStart,
+                        segmentEnd,
+                        rowStart,
+                        showNames: options.showNames,
+                        showSizes: options.showSizes,
+                        showValues: options.showValues,
+                        showReferences: options.showReferences,
+                        clickable: options.clickable,
+                        language: options.language,
+                        highlightFields: options.highlightFields
+                    }
+                );
+
+                track.append(cell);
+            });
+
+            section.extensions.forEach(extension => {
+                const extensionStart = Math.max(
+                    extension.start,
+                    rowStart
+                );
+
+                const extensionEnd = Math.min(
+                    extension.start + extension.size,
+                    rowEnd
+                );
+
+                if (extensionEnd > extensionStart) {
+                    track.append(
+                        renderExtension(
+                            extension,
+                            extensionStart,
+                            extensionEnd,
+                            rowStart,
+                            options
+                        )
+                    );
+                }
+            });
+
+            row.append(track);
+            sectionElement.append(row);
+        }
+
+        container.append(sectionElement);
+    });
 }
 
 

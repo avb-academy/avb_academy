@@ -1,4 +1,3 @@
-
 /* --------------------------------------------------
    Ethernet frame visualizer
    All styles are scoped to the component.
@@ -160,10 +159,25 @@
 
 .frame-visualizer .visualizer-frame,
 .frame-visualizer .frame {
+  position: relative;
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--rule);
+  /* No layout border: the outline is painted as an overlay (see ::after) so
+     the field fills run all the way to the frame edge. A real border snaps to
+     device pixels independently of the cells inside it and, at fractional
+     zoom / display scaling, leaves a light 1px strip next to the fill. */
+  border: 0;
   background: var(--surface);
+}
+
+.frame-visualizer .visualizer-frame::after,
+.frame-visualizer .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+  z-index: 5;
 }
 
 /* --------------------------------------------------
@@ -234,6 +248,12 @@
   z-index: 1;
 
   background: var(--field-background);
+}
+
+.frame-visualizer .field-track > .field:last-child {
+  /* The frame border already closes the row; an extra inset separator
+     would draw a second line right next to it. */
+  box-shadow: none;
 }
 
 .frame-visualizer .field-reserved {
@@ -637,4 +657,49 @@
 #R-body-inner .frame-visualizer a.field-name-link::before {
     content: none !important;
     display: none !important;
+}
+
+/* --------------------------------------------------
+   Concatenated frame sections
+-------------------------------------------------- */
+
+.frame-visualizer .frame-section {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: var(--surface);
+}
+
+.frame-visualizer .frame-section-title {
+  margin: 0;
+  padding: 8px 10px;
+
+  color: var(--ink);
+  background-color: #eeeeee;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 5px,
+    rgba(0, 0, 0, 0.045) 5px,
+    rgba(0, 0, 0, 0.045) 6px
+  );
+
+  border-bottom: 1px solid var(--rule);
+
+  font-size: 0.82rem;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+@media (prefers-color-scheme: dark) {
+  .frame-visualizer .frame-section-title {
+    background-color: #383838;
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.045) 5px,
+      rgba(255, 255, 255, 0.045) 6px
+    );
+  }
 }

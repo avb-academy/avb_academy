@@ -166,14 +166,6 @@ function prepareFieldList(
 }
 
 
-/**
- * Validate and prepare the complete frame definition.
- *
- * An optional common-header definition is prepended to the
- * message-specific fields before offsets and sizes are calculated.
- *
- * The returned object contains all calculated offsets and sizes.
- */
 export function prepareFrame(data) {
     if (
         !data?.protocol ||
@@ -209,6 +201,7 @@ export function prepareFrame(data) {
 
     let fields = [];
     let offset = 0;
+    let sections = null;
 
     if (commonHeaderDefinition) {
         const headerSources =
@@ -263,6 +256,21 @@ export function prepareFrame(data) {
         ];
 
         offset = preparedBody.endOffset;
+
+        sections = [
+            {
+                title: "Common Header",
+                startBits: 0,
+                endBits: preparedHeader.endOffset,
+                fields: preparedHeader.fields
+            },
+            {
+                title: "Message-specific Fields",
+                startBits: preparedHeader.endOffset,
+                endBits: preparedBody.endOffset,
+                fields: preparedBody.fields
+            }
+        ];
     } else if (compactHeader) {
         /*
          * Backward compatibility with the previous format,
@@ -327,6 +335,32 @@ export function prepareFrame(data) {
         )
     );
 
+    /*
+     * Keep each section's extensions with the section containing
+     * the repeated field. The visual end may extend beyond the
+     * minimum section length to show an illustrative extra entry.
+     */
+    if (sections) {
+        sections = sections.map(section => {
+            const sectionExtensions = extensions.filter(
+                extension => section.fields.includes(extension.field)
+            );
+
+            const sectionVisualEnd = Math.max(
+                section.endBits,
+                ...sectionExtensions.map(extension =>
+                    extension.start + extension.size
+                )
+            );
+
+            return {
+                ...section,
+                extensions: sectionExtensions,
+                visualEnd: sectionVisualEnd
+            };
+        });
+    }
+
     return {
         rowWidth,
         fields,
@@ -339,6 +373,7 @@ export function prepareFrame(data) {
             }
             : null,
         extensions,
-        visualEnd
+        visualEnd,
+        sections
     };
 }
