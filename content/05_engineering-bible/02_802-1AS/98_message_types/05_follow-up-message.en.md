@@ -8,11 +8,11 @@ weight: 6
 {{< global_reference ref="IEEE8021AS" clause="11.4.4">}}
 {{% /notice %}}
 
-The `Follow_Up` message complements the [Sync message](04_sync-message.en.md) in the two-step synchronization mechanism. It provides the precise transmission timestamp of the associated `Sync` message, along with additional timing information required by receiving time-aware systems to maintain synchronization throughout the gPTP domain. The Ethernet Frame is based on the [Media-dependent Common Header](03_media-dependent-common-header.md) with some fields set to `Follow_Up` specific values. These fields are highlighted in yellow in [Fig. 5](#fig-follow-up-message).
+The `Follow_Up` message complements the [Sync message](04_sync-message.en.md) in the two-step synchronization mechanism. It provides the precise transmission timestamp of the associated `Sync` message, along with additional timing information required by receiving time-aware systems to maintain synchronization throughout the gPTP domain. The Ethernet Frame is based on the [Media-dependent Common Header](03_media-dependent-common-header.md) with some fields set to `Follow_Up` specific values. These fields are highlighted in yellow in [Fig. 6](#fig-follow-up-message).
 
 {{< frame-visualizer
     data="protocols/8021as/follow-up-message"
-    fig-num="5"
+    fig-num="6"
     title="Follow_Up Message"
     clickable="true"
     id="fig-follow-up-message"
