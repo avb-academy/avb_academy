@@ -10,11 +10,11 @@ weight: 7
 
 TODO: Link to the other messages
 
-The `Pdelay_Req` message is an event message transmitted by a time-aware system to its peer to initiate a [Propagation Delay Measurement](../01_propagation-delay-measurement.en.md) of the point-to-point link between them. The transmitting and receiving systems record the {{< tooltip "egress">}} and {{< tooltip "ingress">}} timestamps locally. These timestamps are then used together with the timestamps conveyed in the corresponding `Pdelay_Resp` and `Pdelay_Resp_Follow_Up` messages to calculate the mean propagation delay. The Ethernet Frame is based on the [Media-dependent Common Header](03_media-dependent-common-header.md) with some fields set to `Pdelay_Req` specific values. These fields are highlighted in yellow in [Fig. 6](#fig-pdelay-req-message).
+The `Pdelay_Req` message is an event message transmitted by a time-aware system to its peer to initiate a [Propagation Delay Measurement](../01_propagation-delay-measurement.en.md) of the point-to-point link between them. The transmitting and receiving systems record the {{< tooltip "egress">}} and {{< tooltip "ingress">}} timestamps locally. These timestamps are then used together with the timestamps conveyed in the corresponding [Pdelay_Resp](07_pdelay-resp-messagen.en.md) and `Pdelay_Resp_Follow_Up` messages to calculate the mean propagation delay. The Ethernet Frame is based on the [Media-dependent Common Header](03_media-dependent-common-header.md) with some fields set to `Pdelay_Req` specific values. These fields are highlighted in yellow in [Fig. 7](#fig-pdelay-req-message).
 
 {{< frame-visualizer
     data="protocols/8021as/pdelay-req-message"
-    fig-num="6"
+    fig-num="7"
     title="Pdelay_Req Message"
     clickable="true"
     id="fig-pdelay-req-message"

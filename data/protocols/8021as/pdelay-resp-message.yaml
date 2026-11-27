@@ -1,0 +1,34 @@
+presentation:
+  display:
+    showOffsets: true
+    showFieldNames: true
+    showFieldSizes: true
+    showValues: false
+    showReferences: true
+
+protocol:
+  id: ieee-8021as-2011-gptp-pdelay-resp-message
+  name: gPTP Pdelay Resp Message
+  ref: ieee8021as
+  clause: "11.4.6"
+
+frame:
+  layout:
+    rowWidthBits: 64
+    compactHeader: false
+    commonHeader: protocols/8021as/media-independent-common-header
+
+  fields:
+    - id: requestReceiptTimestamp
+      sizeBits: 80
+      type: field
+    - id: requestingPortIdentity
+      sizeBits: 80
+      type: field
+      subfields:
+        - id: clockIdentity
+          name: clockIdentity
+          sizeBits: 64
+        - id: portNumber
+          name: portNumber
+          sizeBits: 16

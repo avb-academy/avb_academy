@@ -43,7 +43,7 @@ The media-dependent message types are used for [Synchronsiation]() and [Propagat
 |-                                              |-              |-      |
 | [Sync](04_sync-message.en.md)                 | Event         | 0x0   |
 | [Pdelay_Req](06_pdelay-req-message.en.md)     | Event         | 0x2   |
-| Pdelay_Resp                                   | Event         | 0x3   |
+| [Pdelay_Resp](07_pdelay-resp-messagen.en.md)  | Event         | 0x3   |
 | [Follow_Up](05_follow-up-message.en.md)       | General       | 0x8   |
 | Pdelay_Resp_Follow_Up                         | General       | 0xA   |
 
@@ -73,7 +73,7 @@ The Ethernet header and Frame Check Sequence (FCS) are not included in this leng
 {{< global_reference ref="IEEE8021AS" clause="10.5.2.2.6">}}
 {{% /notice %}}
 
-The flags field is set to `0x0208` for `Sync` and `Pdelay_Resp` messages. This sets the `twoStepFlag` to `TRUE`, indicating that gPTP always uses the two-step process for synchronization and [Propagation Delay Measurement](../01_propagation-delay-measurement.en.md). In this process, a separate `Follow_Up` message carries the precise transmission timestamp of the preceding `Sync` or `Pdelay_Resp` message. The receiving device ignores this flag.
+The flags field is set to `0x0208` for `Sync` and [Pdelay_Resp](07_pdelay-resp-messagen.en.md) messages. This sets the `twoStepFlag` to `TRUE`, indicating that gPTP always uses the two-step process for synchronization and [Propagation Delay Measurement](../01_propagation-delay-measurement.en.md). In this process, a separate `Follow_Up` message carries the precise transmission timestamp of the preceding `Sync` or `Pdelay_Resp` message. The receiving device ignores this flag.
 
 | Bit | Message Type | Name | Value |
 |---|---|---|---|
@@ -100,7 +100,7 @@ TODO: Link to message details.
 | Message Type | Corrections |
 |---|---|
 | [Follow_Up](05_follow-up-message.en.md) | Corrections for fractional nanoseconds, the difference between the `preciseOriginTimestamp` and the current synchronized time, and communication path asymmetry. |
-| Pdelay_Req, Pdelay_Resp, Pdelay_Resp_Follow_Up | Corrections for fractional nanoseconds. |
+| [Pdelay_Req](06_pdelay-req-message.en.md), [Pdelay_Resp](07_pdelay-resp-messagen.en.md), Pdelay_Resp_Follow_Up | Corrections for fractional nanoseconds. |
 
 For peer delay measurement messages, the correction field accounts for fractional nanoseconds. As the peer delay mechanism calculates the mean propagation delay over a full-duplex, point-to-point link, asymmetry corrections are not required. The corrections for the two directions cancel each other in the mean propagation delay calculation.
 
