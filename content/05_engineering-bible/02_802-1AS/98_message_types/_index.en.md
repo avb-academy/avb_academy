@@ -28,7 +28,7 @@ The following table provides an overview of the message types used by gPTP, thei
 | [Signaling](02_signaling-message.en.md) | General | Media-independent | Carries a Message Interval Request {{< tooltip "TLV" >}}, allowing a time-aware system to request changes to the transmission intervals of selected gPTP messages sent by the port at the other end of the link. |
 | [Sync](04_sync-message.en.md) | Event | Media-dependent | Distributes synchronization events from the Grandmaster through the network. |
 | [Follow_Up](05_follow-up-message.en.md) | General | Media-dependent | Carries the precise timestamp associated with the preceding Sync message. |
-| Pdelay_Req | Event | Media-dependent | Initiates a peer delay measurement on a link. |
+| [Pdelay_Req](06_pdelay-req-message.en.md) | Event | Media-dependent | Initiates a peer delay measurement on a link. |
 | Pdelay_Resp | Event | Media-dependent | Responds to a Pdelay_Req and carries the timestamp of its reception. |
 | Pdelay_Resp_Follow_Up | General | Media-dependent | Provides the precise timestamp associated with the transmission of the Pdelay_Resp. |
 

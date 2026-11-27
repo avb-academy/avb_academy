@@ -39,13 +39,13 @@ TODO: Link message pages
 
 The media-dependent message types are used for [Synchronsiation]() and [Propagation Delay Measurement](../01_propagation-delay-measurement.en.md). The corresponding `messageType` values are listed in the following table.
 
-| Message type                      | Message class | Value |
-|-                                  |-              |-      |
-| [Sync](04_sync-message.en.md)     | Event         | 0x0   |
-| Pdelay_Req                        | Event         | 0x2   |
-| Pdelay_Resp                       | Event         | 0x3   |
-| Follow_Up                         | General       | 0x8   |
-| Pdelay_Resp_Follow_Up             | General       | 0xA   |
+| Message type                                  | Message class | Value |
+|-                                              |-              |-      |
+| [Sync](04_sync-message.en.md)                 | Event         | 0x0   |
+| [Pdelay_Req](06_pdelay-req-message.en.md)     | Event         | 0x2   |
+| Pdelay_Resp                                   | Event         | 0x3   |
+| [Follow_Up](05_follow-up-message.en.md)       | General       | 0x8   |
+| Pdelay_Resp_Follow_Up                         | General       | 0xA   |
 
 [Show Frame](#fig-media-dependent-common-header)
 
