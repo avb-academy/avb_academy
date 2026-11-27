@@ -8,9 +8,7 @@ weight: 5
 {{< global_reference ref="IEEE8021AS" clause="11.4.3">}}
 {{% /notice %}}
 
-TODO: link Follow_Up
-
-The Sync message is an event message transmitted by the Grandmaster (GM) to its time-aware neighbors to distribute timing information throughout the gPTP domain. It is [timestamped](_index.en.md#timestamping-event-messages) when transmitted and received by time-aware systems. In the mandatory two-step synchronization mechanism, each `Sync` message is followed by a corresponding `Follow_Up` message containing the precise transmission timestamp of the `Sync` message. The Ethernet Frame is based on the [Media-dependent Common Header](03_media-dependent-common-header.md) with some fields set to `Sync` specific values. These fields are highlighted in yellow in [Fig. 5](#fig-sync-message).
+The Sync message is an event message transmitted by the Grandmaster (GM) to its time-aware neighbors to distribute timing information throughout the gPTP domain. It is [timestamped](_index.en.md#timestamping-event-messages) when transmitted and received by time-aware systems. In the mandatory two-step synchronization mechanism, each `Sync` message is followed by a corresponding [Follow_Up](05_follow-up-message.en.md) message containing the precise transmission timestamp of the `Sync` message. The Ethernet Frame is based on the [Media-dependent Common Header](03_media-dependent-common-header.md) with some fields set to `Sync` specific values. These fields are highlighted in yellow in [Fig. 5](#fig-sync-message).
 
 {{< frame-visualizer
     data="protocols/8021as/sync-message"
@@ -44,9 +42,7 @@ The Sync message has a length of 44 bytes (`0x002C`), including the gPTP header 
 {{< global_reference ref="IEEE8021AS" clause="11.4.2.3">}}
 {{% /notice %}}
 
-TODO: Link Follow_Up
-
-The flags field is set to `0x0001`, indicating that the `twoStepFlag` is `TRUE`. This means that the precise transmission timestamp of the Sync message is provided in a separate Follow_Up message.
+The flags field is set to `0x0208`, indicating that the `twoStepFlag` is `TRUE`. This means that the precise transmission timestamp of the Sync message is provided in a separate [Follow_Up](05_follow-up-message.en.md) message.
 
 [Show Frame](#fig-sync-message)
 

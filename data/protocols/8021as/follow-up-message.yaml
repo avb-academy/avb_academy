@@ -1,0 +1,52 @@
+presentation:
+  display:
+    showOffsets: true
+    showFieldNames: true
+    showFieldSizes: true
+    showValues: false
+    showReferences: true
+
+protocol:
+  id: ieee-8021as-2011-gptp-follow-up-message
+  name: gPTP Follow Up Message
+  ref: ieee8021as
+  clause: "11.4.4"
+
+frame:
+  layout:
+    rowWidthBits: 64
+    compactHeader: false
+    commonHeader: protocols/8021as/media-independent-common-header
+
+  fields:
+    - id: preciseOriginTimestamp
+      sizeBits: 80
+      type: field
+      reference:
+        ref: ieee8021as
+        clause: "11.4.4.2.1"
+    - id: Follow_Up-Information-TLV
+      name: Follow_Up Information TLV
+      sizeBits: 256
+      type: field
+      reference:
+        ref: ieee8021as
+        clause: "11.4.4.2.2"
+      subfields:
+        - id: tlvType
+          sizeBits: 16
+        - id: lengthField
+          sizeBits: 16
+        - id: organizationId
+          sizeBits: 24
+        - id: organizationSubType
+          sizeBits: 24
+        - id: cumulativeScaledRateOffset
+          sizeBits: 32
+        - id: gmTimeBaseIndicator
+          sizeBits: 16
+        - id: lastGmPhaseChange
+          sizeBits: 96
+        - id: scaledLastGmFreqChange
+          sizeBits: 32
+        
