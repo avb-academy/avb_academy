@@ -256,6 +256,39 @@
   box-shadow: none;
 }
 
+/* Unused part of a grid row (before a section starts / after it ends).
+   Keeps the neighbouring field's separator line and marks the cells as
+   "not part of this section" with the same hatching as the section headings. */
+.frame-visualizer .field-filler {
+  min-width: 0;
+  min-height: 88px;
+  background-color: var(--ruler-bg);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 5px,
+    rgba(0, 0, 0, 0.045) 5px,
+    rgba(0, 0, 0, 0.045) 6px
+  );
+  box-shadow: inset -1px 0 0 var(--cell-border);
+}
+
+.frame-visualizer .field-track > .field-filler:last-child {
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .frame-visualizer .field-filler {
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.045) 5px,
+      rgba(255, 255, 255, 0.045) 6px
+    );
+  }
+}
+
 .frame-visualizer .field-reserved {
   background: var(--reserved-background);
 }

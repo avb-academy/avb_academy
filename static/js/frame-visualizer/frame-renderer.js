@@ -393,6 +393,12 @@ function renderFrameRows(frame, options) {
             }
         });
 
+        if (rowEnd < rowStart + frame.rowWidth) {
+            track.append(
+                createFiller(rowStart, rowEnd, rowStart + frame.rowWidth)
+            );
+        }
+
         row.append(track);
         container.append(row);
     }
@@ -427,29 +433,45 @@ function renderFrameSections(frame, options, container) {
 
         sectionElement.append(heading);
 
+        // Rows sit on the global grid: a section that starts in the middle
+        // of a row (e.g. at byte 34 of an 8-byte-wide frame) begins in the
+        // matching column instead of column 0.
+        const firstRowStart =
+            Math.floor(section.startBits / frame.rowWidth) * frame.rowWidth;
+
         for (
-            let rowStart = section.startBits;
+            let rowStart = firstRowStart;
             rowStart < section.visualEnd;
             rowStart += frame.rowWidth
         ) {
+            const rowGridEnd = rowStart + frame.rowWidth;
+
             const rowEnd = Math.min(
-                rowStart + frame.rowWidth,
+                rowGridEnd,
                 section.visualEnd
             );
 
-            const rowWidth = rowEnd - rowStart;
+            const visibleStart = Math.max(
+                rowStart,
+                section.startBits
+            );
 
             const row = document.createElement("section");
 
             row.className = "frame-row";
             row.setAttribute(
                 "aria-label",
-                `Bits ${rowStart}–${rowEnd - 1}`
+                `Bits ${visibleStart}–${rowEnd - 1}`
             );
 
             if (options.showOffsets) {
                 row.append(
-                    renderOffsetRuler(rowStart, rowEnd, frame.rowWidth)
+                    renderOffsetRuler(
+                        rowStart,
+                        rowEnd,
+                        frame.rowWidth,
+                        visibleStart
+                    )
                 );
             }
 
@@ -458,6 +480,12 @@ function renderFrameSections(frame, options, container) {
             track.className = "field-track";
             track.style.gridTemplateColumns =
                 `repeat(${frame.rowWidth}, minmax(0, 1fr))`;
+
+            if (visibleStart > rowStart) {
+                track.append(
+                    createFiller(rowStart, rowStart, visibleStart)
+                );
+            }
 
             section.fields.forEach(field => {
                 const fieldStart = field.offsetBits;
@@ -522,6 +550,12 @@ function renderFrameSections(frame, options, container) {
                 }
             });
 
+            if (rowEnd < rowGridEnd) {
+                track.append(
+                    createFiller(rowStart, rowEnd, rowGridEnd)
+                );
+            }
+
             row.append(track);
             sectionElement.append(row);
         }
@@ -534,32 +568,53 @@ function renderFrameSections(frame, options, container) {
 /**
  * Render the byte-offset ruler above a frame row.
  */
-function renderOffsetRuler(rowStart, rowEnd, rowWidth) {
+function renderOffsetRuler(
+    rowStart,
+    rowEnd,
+    rowWidth,
+    visibleStart = rowStart
+) {
     const ruler = document.createElement("div");
 
     ruler.className = "offsets";
     ruler.style.gridTemplateColumns =
         `repeat(${rowWidth}, minmax(0, 1fr))`;
 
+    // rowStart is the origin of the grid row (so columns always line
+    // up with the global byte grid); [visibleStart, rowEnd) is the part
+    // of that row that actually belongs to the rendered section.
     const firstOctet = Math.floor(rowStart / 8);
-    const lastOctet = Math.ceil(rowEnd / 8);
+    const lastOctet = Math.ceil((rowStart + rowWidth) / 8);
 
     for (
         let octet = firstOctet;
         octet < lastOctet;
         octet++
     ) {
+        const label = document.createElement("span");
+
+        const outsideVisibleRange =
+            (octet + 1) * 8 <= visibleStart ||
+            octet * 8 >= rowEnd;
+
+        if (outsideVisibleRange) {
+            // Keep the cell (and its separator line) but show no number.
+            label.className = "offset-empty";
+            label.style.gridColumn =
+                `${octet * 8 - rowStart + 1} / span 8`;
+            ruler.append(label);
+            continue;
+        }
+
         const octetStart = Math.max(
             octet * 8,
-            rowStart
+            visibleStart
         );
 
         const octetEnd = Math.min(
             (octet + 1) * 8,
             rowEnd
         );
-
-        const label = document.createElement("span");
 
         label.style.gridColumn =
             `${octetStart - rowStart + 1} / span ${octetEnd - octetStart}`;
@@ -570,6 +625,22 @@ function renderOffsetRuler(rowStart, rowEnd, rowWidth) {
     }
 
     return ruler;
+}
+
+
+/**
+ * Render an empty cell for the part of a grid row that is not used by
+ * the current section, so the neighbouring field keeps its separator.
+ */
+function createFiller(rowStart, fromBit, toBit) {
+    const filler = document.createElement("div");
+
+    filler.className = "field-filler";
+    filler.setAttribute("aria-hidden", "true");
+    filler.style.gridColumn =
+        `${fromBit - rowStart + 1} / span ${toBit - fromBit}`;
+
+    return filler;
 }
 
 
