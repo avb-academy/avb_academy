@@ -474,6 +474,23 @@ Switch:
     short: 'Leitet Netzwerkverkehr zwischen Ports weiter'
     explanation: 'Die Begriffe {{< tooltip "Switch">}} und {{< tooltip "Bridge">}} werden gleichwertig verwendet. Ein Switch leitet Daten von einem Port zu einem anderen weiter. {{< tooltip "AVB">}}-Switches müssen „time-aware“ sein (siehe: [Network timing](01_milan/00_network-timing/_index.md)) und Traffic Shaping unterstützen (siehe: [Traffic shaping](01_milan/03_traffic-shaping/_index.md)).'
 
+TLV:
+  reference: '{{< global_reference ref="IEEE8021AB">}}'
+  en:
+    short: type, length, value
+    explanation: 'A data structure consisting of three parts: Type identifies the kind of information, Length specifies the size of the Value field, and Value contains the actual information. TLVs allow protocols to carry different types of information in a common, extensible format.'
+  de:
+    short: Typ, Länge, Wert
+    explanation: 'Eine Datenstruktur, die aus drei Teilen besteht: Type identifiziert die Art der Information, Length gibt die Größe des Value-Feldes an und Value enthält die eigentlichen Informationen. TLVs ermöglichen es Protokollen, unterschiedliche Arten von Informationen in einem einheitlichen und erweiterbaren Format zu übertragen.'
+
+TAI:
+  en:
+    short: International Atomic Time
+    explanation: The international atomic time scale based on atomic clocks. It is continuous and does not include leap seconds.
+  de:
+    short: Internationale Atomzeit
+    explanation: Die internationale Atomzeitskala auf Basis von Atomuhren. Sie verläuft kontinuierlich und berücksichtigt keine Schaltsekunden.
+
 TPID:
   en:
     short: 'Tag Protocol Identifier'
@@ -499,6 +516,14 @@ Talker:
   de:
     short: 'Produzent eines Streams.'
     explanation: 'Die Quelle eines {{< tooltip "Stream">}}, der von einem {{< tooltip "Listener">}} empfangen wird.'
+
+UTC:
+  en:
+    short: Coordinated Universal Time
+    explanation: The international time standard used for civil timekeeping. It is adjusted by inserting leap seconds to keep it close to the rotation of the Earth.
+  de:
+    short: Koordinierte Weltzeit
+    explanation: Der internationale Zeitstandard für die zivile Zeitmessung. Durch gelegentliche Schaltsekunden wird sie an die Erdrotation angepasst.
 
 VLAN:
   en:

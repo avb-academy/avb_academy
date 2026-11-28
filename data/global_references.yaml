@@ -41,3 +41,8 @@ IEEE8023:
   title: "IEEE 802.3"
   year: "2018"
   link: "https://ieeexplore.ieee.org/document/8457469"
+
+IEEE8021AB:
+  title: "IEEE 802.1BA"
+  year: "2016"
+  link: "https://ieeexplore.ieee.org/document/7433915"
